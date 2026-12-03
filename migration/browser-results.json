@@ -1,0 +1,132 @@
+{
+  "measurements": 249,
+  "widths": {
+    "1440": 83,
+    "390": 83,
+    "320": 83
+  },
+  "keyboard": [
+    [
+      "Desktop first Tab reaches skip link",
+      true
+    ],
+    [
+      "Skip link moves focus to main",
+      true
+    ],
+    [
+      "Desktop navigation tab order",
+      true
+    ],
+    [
+      "Desktop language link keyboard reachable",
+      true
+    ],
+    [
+      "Mobile menu toggle reachable by Tab",
+      true
+    ],
+    [
+      "Enter opens mobile menu",
+      true
+    ],
+    [
+      "Tab moves through visible mobile links",
+      true
+    ],
+    [
+      "Enter activates mobile About link",
+      true
+    ],
+    [
+      "Enter closes the mobile menu through its toggle",
+      true
+    ]
+  ],
+  "redesign": [
+    [
+      "Local Inter regular and italic loaded",
+      true
+    ],
+    [
+      "Mobile homepage uses one featured post and stays below 1600px",
+      true
+    ],
+    [
+      "Home hero image retains a landscape ratio on mobile",
+      true
+    ],
+    [
+      "Archived home deep link retains query and fragment",
+      true
+    ],
+    [
+      "Legacy /home/ deep link opens the partners section",
+      true
+    ],
+    [
+      "Three source portraits load in the correct profile cards",
+      true
+    ]
+  ],
+  "mobile_home_height": 1383,
+  "information_design": [
+    [
+      "/research-projects/ media tiles align at 1440px",
+      true
+    ],
+    [
+      "/data-service/socio-economic-data/ media tiles align at 1440px",
+      true
+    ],
+    [
+      "All five profile headings, bios, and portrait spaces align at 1440px",
+      true
+    ],
+    [
+      "/research-projects/ media tiles align at 390px",
+      true
+    ],
+    [
+      "/data-service/socio-economic-data/ media tiles align at 390px",
+      true
+    ],
+    [
+      "All five profile headings, bios, and portrait spaces align at 390px",
+      true
+    ],
+    [
+      "/research-projects/ media tiles align at 320px",
+      true
+    ],
+    [
+      "/data-service/socio-economic-data/ media tiles align at 320px",
+      true
+    ],
+    [
+      "All five profile headings, bios, and portrait spaces align at 320px",
+      true
+    ],
+    [
+      "Dataset instructions expose three labeled steps",
+      true
+    ],
+    [
+      "Factsheet thumbnail and title share one destination",
+      true
+    ],
+    [
+      "Catalog entrance motion is available",
+      true
+    ],
+    [
+      "Reduced-motion mode disables entrance and image transitions",
+      true
+    ],
+    [
+      "Navigation omits All Pages",
+      true
+    ]
+  ],
+  "layout_problems": []
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "outputDirectory": "public",
+  "trailingSlash": true,
+  "cleanUrls": false,
+  "redirects": [
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/data-service/data-archive/un-sdgs",
+      "destination": "/data-service/socio-economic-data/un-sdgs/",
+      "permanent": true
+    },
+    {
+      "source": "/data-service/data-archive/un-sdgs/",
+      "destination": "/data-service/socio-economic-data/un-sdgs/",
+      "permanent": true
+    }
+  ]
+}

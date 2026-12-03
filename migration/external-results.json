@@ -1,0 +1,11 @@
+{
+  "unique_external_urls": 797,
+  "reference_occurrences": 943,
+  "http_results": {
+    "HTTP 접근 확인": 720,
+    "연결 미검증": 25,
+    "원본 응답 없음": 34,
+    "외부 서버 제한 또는 오류": 18
+  },
+  "iframe_policy_flags": 0
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "service": "ASEAN WB & IMF",
+    "route": "/research-projects/asean-wb-imf-dashboard/",
+    "frames": [
+      {
+        "title": "ASEAN World Bank Dashboard",
+        "src": "http://127.0.0.1:61790/assets/embeds/asean-wb-imf.html",
+        "open": null
+      }
+    ],
+    "network_failures": [],
+    "frame_document_samples": [
+      {
+        "href": "http://127.0.0.1:61790/assets/embeds/asean-wb-imf.html",
+        "title": "ASEAN World Bank Dashboard",
+        "text": "ASEAN World Bank Dashboard\n1990 - 2024\n11\n개국 선택됨\nWorld Bank WDI\n브루나이\n캄보디아\n인도네시아\n라오스\n말레이시아\n미얀마\n필리핀\n싱가포르\n태국\n베트남\n대한민국\n지표 검색 및 추가\n선택된 지표\n위 검색창에서 지표를 검색하고 클릭하여 추가하세요\n데이터 소스\nWorld Bank\nIMF\nY축 스케일\nLinear\nLog\n차트 모드\n선+점\n선\n최근 3년 평균\n데이터 표\n선택된 지표\n0\n데이터 포인트\n-\nASE",
+        "svg": 0,
+        "plotly": true,
+        "world_bank_indicator": {
+          "plotly_charts": 1,
+          "data_points": "385.00"
+        },
+        "imf_indicator": {
+          "incomplete": "IMF DataMapper indicator response"
+        }
+      }
+    ]
+  }
+]

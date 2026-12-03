@@ -1,0 +1,51 @@
+{
+  "h.320b0483db4e6594_0": {
+    "page": "ASEAN  Korea in Figures.html",
+    "evidence": "https://aric.snu.ac.kr/research-projects/asean-korea-in-figures#h.320b0483db4e6594_0",
+    "src": "https://datastudio.google.com/embed/reporting/fa2e53ae-5d38-44c7-9123-6d816fcc368f/page/R2LoC",
+    "open": "https://datastudio.google.com/reporting/fa2e53ae-5d38-44c7-9123-6d816fcc368f/page/R2LoC",
+    "label": "Looker Studio, Data in ASEAN"
+  },
+  "h.76d399162b32828d_12": {
+    "page": "Country Factsheet.html",
+    "evidence": "https://aric.snu.ac.kr/research-projects/factsheet/country-factsheet#h.76d399162b32828d_12",
+    "src": "https://datastudio.google.com/embed/reporting/c2bc1520-22cf-444c-b17d-5e2cf428bf6f/page/p_4k9icxbotc",
+    "open": "https://datastudio.google.com/reporting/c2bc1520-22cf-444c-b17d-5e2cf428bf6f/page/p_4k9icxbotc",
+    "label": "Looker Studio, Factsheet"
+  },
+  "h.4950366ab59a123_140": {
+    "page": "Home_backup.html",
+    "evidence": "https://aric.snu.ac.kr/home_backup#h.4950366ab59a123_140",
+    "src": "https://datastudio.google.com/embed/reporting/fa2e53ae-5d38-44c7-9123-6d816fcc368f/page/R2LoC",
+    "open": "https://datastudio.google.com/reporting/fa2e53ae-5d38-44c7-9123-6d816fcc368f/page/R2LoC",
+    "label": "Looker Studio, Data in ASEAN"
+  },
+  "h.2b01f1e647702517_3": {
+    "page": "QDEB Dashboard.html",
+    "evidence": "https://aric.snu.ac.kr/research-projects/qdeb-dashboard#h.2b01f1e647702517_3",
+    "src": "https://datastudio.google.com/embed/reporting/11209517-f211-4bc9-8bbb-624694fb214d/page/1M",
+    "open": "https://datastudio.google.com/reporting/11209517-f211-4bc9-8bbb-624694fb214d/page/1M",
+    "label": "Looker Studio, 아시아와 친해지기"
+  },
+  "h.2464cbf7b85be056_3": {
+    "page": "QDEB Dashboard.html",
+    "evidence": "https://aric.snu.ac.kr/research-projects/qdeb-dashboard#h.2464cbf7b85be056_3",
+    "src": "https://datastudio.google.com/embed/reporting/39336998-c8b0-4cce-a9da-11d94a6661b6/page/1M",
+    "open": "https://datastudio.google.com/reporting/39336998-c8b0-4cce-a9da-11d94a6661b6/page/1M",
+    "label": "Looker Studio"
+  },
+  "h.7a05d8d582f2e251_8": {
+    "page": "QDEB Dashboard.html",
+    "evidence": "https://aric.snu.ac.kr/research-projects/qdeb-dashboard#h.7a05d8d582f2e251_8",
+    "src": "https://datastudio.google.com/embed/reporting/ec39a676-b68c-43d1-85de-7517e09f16cf/page/CbJ1B",
+    "open": "https://datastudio.google.com/reporting/ec39a676-b68c-43d1-85de-7517e09f16cf/page/CbJ1B",
+    "label": "Looker Studio"
+  },
+  "h.2542136efd8bac3e_16": {
+    "page": "Trade.html",
+    "evidence": "https://aric.snu.ac.kr/research-projects/factsheet/trade#h.2542136efd8bac3e_16",
+    "src": "https://lookerstudio.google.com/embed/reporting/28a8362c-ec80-4d9b-8969-f80adecdffe1/page/ILq1D",
+    "open": "https://lookerstudio.google.com/reporting/28a8362c-ec80-4d9b-8969-f80adecdffe1/page/ILq1D",
+    "label": "Looker Studio, Factsheet_Trade"
+  }
+}

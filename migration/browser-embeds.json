@@ -1,0 +1,490 @@
+[
+  {
+    "service": "Looker Studio",
+    "route": "/research-projects/asean-korea-in-figures/",
+    "frames": [
+      {
+        "title": "Looker Studio, Data in ASEAN",
+        "src": "https://datastudio.google.com/embed/reporting/fa2e53ae-5d38-44c7-9123-6d816fcc368f/page/R2LoC",
+        "open": "https://datastudio.google.com/reporting/fa2e53ae-5d38-44c7-9123-6d816fcc368f/page/R2LoC"
+      }
+    ],
+    "network_failures": [],
+    "frame_document_samples": [
+      {
+        "href": "https://datastudio.google.com/embed/reporting/fa2e53ae-5d38-44c7-9123-6d816fcc368f/page/R2LoC",
+        "title": "Data in ASEAN",
+        "text": "개인 정보 보호\n데이터 스튜디오",
+        "svg": 5,
+        "plotly": false
+      }
+    ]
+  },
+  {
+    "service": "Google Sheets",
+    "route": "/research-projects/factsheet/country-factsheet/",
+    "frames": [
+      {
+        "title": "Looker Studio, Factsheet",
+        "src": "https://datastudio.google.com/embed/reporting/c2bc1520-22cf-444c-b17d-5e2cf428bf6f/page/p_4k9icxbotc",
+        "open": "https://datastudio.google.com/reporting/c2bc1520-22cf-444c-b17d-5e2cf428bf6f/page/p_4k9icxbotc"
+      },
+      {
+        "title": "Spreadsheet, Country Factsheet(공개)",
+        "src": "https://docs.google.com/spreadsheets/d/17k1YMuPh374NER67ECmK7-OXPeoBCShoi4unshoGc5U/htmlembed",
+        "open": "https://docs.google.com/spreadsheets/d/17k1YMuPh374NER67ECmK7-OXPeoBCShoi4unshoGc5U/edit?usp=sharing"
+      }
+    ],
+    "network_failures": [],
+    "frame_document_samples": [
+      {
+        "href": "https://datastudio.google.com/embed/reporting/c2bc1520-22cf-444c-b17d-5e2cf428bf6f/page/p_4k9icxbotc",
+        "title": "Factsheet › Overview",
+        "text": "1\n2\n3\n4\nkeyboard_arrow_right\nFactsheet\n  Overview\nPopulation by Age Structure\nIndustry Structure\nTrade\n  Economy\nGDP per capita and Growth Rate\nGDP per capita of ASEAN (Year=2022)\nInflation Rate (CPI)\nPersonal Remittance, Received\nBalance of Payment\n",
+        "svg": 55,
+        "plotly": false
+      },
+      {
+        "href": "https://docs.google.com/spreadsheets/d/17k1YMuPh374NER67ECmK7-OXPeoBCShoi4unshoGc5U/htmlembed",
+        "title": "Country Factsheet(공개) - Google Drive",
+        "text": "Country Factsheet(공개)\nData\tMigration\tMeta\n>\n<",
+        "svg": 0,
+        "plotly": false
+      }
+    ]
+  },
+  {
+    "service": "Google Sheets published chart",
+    "route": "/research-projects/sdgs-progress-2021/sdgs_pakistan/",
+    "frames": [
+      {
+        "title": "SDG 1 : No Poverty",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=364528098&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=364528098&format=interactive"
+      },
+      {
+        "title": "SDG 1 : No Poverty",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=629184747&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=629184747&format=interactive"
+      },
+      {
+        "title": "SDG 1 : No Poverty",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=1809523873&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=1809523873&format=interactive"
+      },
+      {
+        "title": "SDG 2 : Zero Hunger",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=181900310&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=181900310&format=interactive"
+      },
+      {
+        "title": "SDG 2 : Zero Hunger",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=1400565475&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=1400565475&format=interactive"
+      },
+      {
+        "title": "SDG 2 : Zero Hunger",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=1354473598&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=1354473598&format=interactive"
+      },
+      {
+        "title": "SDG 3: Good Health and Well-being",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=741511970&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=741511970&format=interactive"
+      },
+      {
+        "title": "SDG 3: Good Health and Well-being",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=1047526312&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=1047526312&format=interactive"
+      },
+      {
+        "title": "SDG 3: Good Health and Well-being",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=1378650097&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=1378650097&format=interactive"
+      },
+      {
+        "title": "SDG 4: Quality Education",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=750280128&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=750280128&format=interactive"
+      },
+      {
+        "title": "SDG 4: Quality Education",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=1846130729&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=1846130729&format=interactive"
+      },
+      {
+        "title": "SDG 5: Gender Equality",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=1319443184&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=1319443184&format=interactive"
+      },
+      {
+        "title": "SDG 5: Gender Equality",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=1149104336&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=1149104336&format=interactive"
+      },
+      {
+        "title": "SDG 6: Clean Water and Sanitation",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=400569903&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=400569903&format=interactive"
+      },
+      {
+        "title": "SDG 6: Clean Water and Sanitation",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=1142931246&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=1142931246&format=interactive"
+      },
+      {
+        "title": "SDG 7: Affordable and Clean Energy",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=1386678873&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=1386678873&format=interactive"
+      },
+      {
+        "title": "SDG 7: Affordable and Clean Energy",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=1079447086&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=1079447086&format=interactive"
+      },
+      {
+        "title": "SDG 7: Affordable and Clean Energy",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=685550723&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=685550723&format=interactive"
+      },
+      {
+        "title": "SDG 8: Decent Jobs and Economic Growth",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=1385649090&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=1385649090&format=interactive"
+      },
+      {
+        "title": "SDG 8: Decent Jobs and Economic Growth",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=1146415116&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=1146415116&format=interactive"
+      },
+      {
+        "title": "SDG 8: Decent Jobs and Economic Growth",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=599058974&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=599058974&format=interactive"
+      },
+      {
+        "title": "SDG 9: Industry, Innovation and Infrastructure",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=84873238&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=84873238&format=interactive"
+      },
+      {
+        "title": "SDG 9: Industry, Innovation and Infrastructure",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=302516186&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=302516186&format=interactive"
+      },
+      {
+        "title": "SDG 9: Industry, Innovation and Infrastructure",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=1008761214&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=1008761214&format=interactive"
+      },
+      {
+        "title": "SDG 10: Reduced Inequalities",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=2103771697&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=2103771697&format=interactive"
+      },
+      {
+        "title": "SDG 10: Reduced Inequalities",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=318500692&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=318500692&format=interactive"
+      },
+      {
+        "title": "SDG 10: Reduced Inequalities",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=498204864&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=498204864&format=interactive"
+      },
+      {
+        "title": "SDG 11: Sustainable Cities and Communities",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=635074171&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=635074171&format=interactive"
+      },
+      {
+        "title": "SDG 11: Sustainable Cities and Communities",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=1426699189&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=1426699189&format=interactive"
+      },
+      {
+        "title": "SDG 11: Sustainable Cities and Communities",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=575332127&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=575332127&format=interactive"
+      },
+      {
+        "title": "SDG 12: Responsible Consumption and Production",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=939689065&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=939689065&format=interactive"
+      },
+      {
+        "title": "SDG 12: Responsible Consumption and Production",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=1296607515&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=1296607515&format=interactive"
+      },
+      {
+        "title": "SDG 12: Responsible Consumption and Production",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=1166824282&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=1166824282&format=interactive"
+      },
+      {
+        "title": "SDG 13: Climate Action",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=930568580&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=930568580&format=interactive"
+      },
+      {
+        "title": "SDG 13: Climate Action",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=424695534&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=424695534&format=interactive"
+      },
+      {
+        "title": "SDG 14: Life Below Water",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=1823257800&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=1823257800&format=interactive"
+      },
+      {
+        "title": "SDG 14: Life Below Water",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=1469483775&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=1469483775&format=interactive"
+      },
+      {
+        "title": "SDG 14: Life Below Water",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=541106459&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=541106459&format=interactive"
+      },
+      {
+        "title": "SDG 15: Life on Land",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=398330999&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=398330999&format=interactive"
+      },
+      {
+        "title": "SDG 15: Life on Land",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=857567181&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=857567181&format=interactive"
+      },
+      {
+        "title": "SDG 16: Peace and Justice-Strong Institutions",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=1105074713&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=1105074713&format=interactive"
+      },
+      {
+        "title": "SDG 16: Peace and Justice-Strong Institutions",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=1587446810&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=1587446810&format=interactive"
+      },
+      {
+        "title": "SDG 16: Peace and Justice-Strong Institutions",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=849014116&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=849014116&format=interactive"
+      },
+      {
+        "title": "SDG 17: Partnerships for the Goals",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=1876226955&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=1876226955&format=interactive"
+      },
+      {
+        "title": "SDG 17: Partnerships for the Goals",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=73101947&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=73101947&format=interactive"
+      },
+      {
+        "title": "SDG 17: Partnerships for the Goals",
+        "src": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=488593548&format=interactive",
+        "open": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSgQ6QovGmfINkdF2NBxadHwcZKYuc6YENlBvzK8c40PVJXHF_H41Qxrb8l_c3p2w/pubchart?oid=488593548&format=interactive"
+      }
+    ],
+    "network_failures": [],
+    "frame_document_samples": [
+      {
+        "href": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=364528098&format=interactive",
+        "title": "",
+        "text": "",
+        "svg": 1,
+        "plotly": false
+      },
+      {
+        "href": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=629184747&format=interactive",
+        "title": "",
+        "text": "",
+        "svg": 1,
+        "plotly": false
+      },
+      {
+        "href": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=1354473598&format=interactive",
+        "title": "",
+        "text": "",
+        "svg": 1,
+        "plotly": false
+      },
+      {
+        "href": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=181900310&format=interactive",
+        "title": "",
+        "text": "",
+        "svg": 1,
+        "plotly": false
+      },
+      {
+        "href": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=1400565475&format=interactive",
+        "title": "",
+        "text": "",
+        "svg": 1,
+        "plotly": false
+      },
+      {
+        "href": "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-uv1R9a0QUDzt5Tq26Ef4AGXAYje4jABOFnCmmqXIPpzqpvd6zSW7FRReLR0GTg/pubchart?oid=1809523873&format=interactive",
+        "title": "",
+        "text": "",
+        "svg": 1,
+        "plotly": false
+      }
+    ]
+  },
+  {
+    "service": "Looker Studio QDEB",
+    "route": "/research-projects/qdeb-dashboard/",
+    "frames": [
+      {
+        "title": "Looker Studio, 아시아와 친해지기",
+        "src": "https://datastudio.google.com/embed/reporting/11209517-f211-4bc9-8bbb-624694fb214d/page/1M",
+        "open": "https://datastudio.google.com/reporting/11209517-f211-4bc9-8bbb-624694fb214d/page/1M"
+      },
+      {
+        "title": "Looker Studio",
+        "src": "https://datastudio.google.com/embed/reporting/39336998-c8b0-4cce-a9da-11d94a6661b6/page/1M",
+        "open": "https://datastudio.google.com/reporting/39336998-c8b0-4cce-a9da-11d94a6661b6/page/1M"
+      },
+      {
+        "title": "Looker Studio",
+        "src": "https://datastudio.google.com/embed/reporting/ec39a676-b68c-43d1-85de-7517e09f16cf/page/CbJ1B",
+        "open": "https://datastudio.google.com/reporting/ec39a676-b68c-43d1-85de-7517e09f16cf/page/CbJ1B"
+      }
+    ],
+    "network_failures": [],
+    "frame_document_samples": [
+      {
+        "href": "https://datastudio.google.com/embed/reporting/39336998-c8b0-4cce-a9da-11d94a6661b6/page/1M",
+        "title": "Re-familiarization with Asia : Population",
+        "text": "2-2. Re-familiarization with Asia : Population\n  Will the Asian population continue to grow?\n  Is Asian youth population converging? or diverging?\n  Is Population of Asia increasing?\n2020\nAfrica\nAmerica\nAsia*\nEurope\nOceania\nChina\nIndia\n1950년\n1959년\n19",
+        "svg": 52,
+        "plotly": false
+      },
+      {
+        "href": "https://datastudio.google.com/embed/reporting/ec39a676-b68c-43d1-85de-7517e09f16cf/page/CbJ1B",
+        "title": "Re-familiarization with Asia : Economy › Is Asia the fastest growing economy?",
+        "text": "Western Asia\nEastern Asia\nSouth-Eastern A…\nSouthern Asia\n0\n20\n40\n60\n80\n100\n0\n20\n40\n60\n80\n100\n% of GDP(1970) relative to United States\n% of GDP(2017) relative to United States\n% of GDP(1970) relative to United States\tWestern Asia\tEastern Asia\tSouth-Ea",
+        "svg": 57,
+        "plotly": false
+      },
+      {
+        "href": "https://datastudio.google.com/embed/reporting/11209517-f211-4bc9-8bbb-624694fb214d/page/1M",
+        "title": "Re-familiarization with Asia : Politics",
+        "text": "2-1. Re-familiarization with Asia : Politics\nMore Prosper, More Democratic? (2018)\nIs Presidency the Most Common Form? (2017)\nDoes Dictatorship Continues? (2018)\nDoes Democracy Increase the Participation of Female? (2018)\nTrend of Polity Score\nTrend ",
+        "svg": 50,
+        "plotly": false
+      }
+    ]
+  },
+  {
+    "service": "Looker Studio trade",
+    "route": "/research-projects/factsheet/trade/",
+    "frames": [
+      {
+        "title": "Looker Studio, Factsheet_Trade",
+        "src": "https://lookerstudio.google.com/embed/reporting/28a8362c-ec80-4d9b-8969-f80adecdffe1/page/ILq1D",
+        "open": "https://lookerstudio.google.com/reporting/28a8362c-ec80-4d9b-8969-f80adecdffe1/page/ILq1D"
+      }
+    ],
+    "network_failures": [],
+    "frame_document_samples": [
+      {
+        "href": "https://datastudio.google.com/embed/reporting/28a8362c-ec80-4d9b-8969-f80adecdffe1/page/ILq1D",
+        "title": "Factsheet_Trade › Overall",
+        "text": "1\n2\nkeyboard_arrow_right\nFactsheet Trade: ASEAN​\nGlobal Market Indicators\nComparison\nDollar Exchange Rate and Dollar Index\nDollar_exchange_rate\ndollar_index\n2003. 12. 1.\n2005. 6. 1.\n2006. 12. 1.\n2008. 6. 1.\n2009. 12. 1.\n2011. 6. 1.\n2012. 12. 1.\n2014.",
+        "svg": 37,
+        "plotly": false
+      }
+    ]
+  },
+  {
+    "service": "Cloud Run",
+    "route": "/research-projects/israel-iran-war/",
+    "frames": [
+      {
+        "title": "Israel & Iran War",
+        "src": "https://aric-iran-545905646746.europe-west1.run.app/",
+        "open": "https://aric-iran-545905646746.europe-west1.run.app/"
+      }
+    ],
+    "network_failures": [],
+    "frame_document_samples": [
+      {
+        "href": "https://aric-iran-545905646746.europe-west1.run.app/",
+        "title": "데이터로 이해하는 이란 전쟁",
+        "text": "데이터로 이해하는 이란 전쟁\n🏦 국가자원 · 국방력 — World Bank 지표로 이란·이스라엘 등 국가별 역량을 비교합니다.\n왜 데이터인가\n🏦 국가자원/국방력\n⚡ 위기 진단\n🏛 거버넌스/민주주의\n📰 뉴스 스크랩\n🗺 미사일 공격상황\n⚓ 호르무즈\n✈ 두바이 공항\nWorld Bank API\n분석 조건\n국가·지표·연도를 바꾸면 자동으로 업데이트됩니다. 기본값: 이란·이스라엘 / 총 인구.\n국가 선택 (여러 개 선택: Ctrl/Shift 클릭",
+        "svg": 3,
+        "plotly": false
+      }
+    ]
+  },
+  {
+    "service": "ASEAN WB & IMF",
+    "route": "/research-projects/asean-wb-imf-dashboard/",
+    "frames": [
+      {
+        "title": "ASEAN World Bank Dashboard",
+        "src": "http://127.0.0.1:60946/assets/embeds/asean-wb-imf.html",
+        "open": null
+      }
+    ],
+    "network_failures": [],
+    "frame_document_samples": [
+      {
+        "href": "http://127.0.0.1:60946/assets/embeds/asean-wb-imf.html",
+        "title": "ASEAN World Bank Dashboard",
+        "text": "ASEAN World Bank Dashboard\n1990 - 2024\n11\n개국 선택됨\nWorld Bank WDI\n브루나이\n캄보디아\n인도네시아\n라오스\n말레이시아\n미얀마\n필리핀\n싱가포르\n태국\n베트남\n대한민국\n지표 검색 및 추가\n선택된 지표\n위 검색창에서 지표를 검색하고 클릭하여 추가하세요\n데이터 소스\nWorld Bank\nIMF\nY축 스케일\nLinear\nLog\n차트 모드\n선+점\n선\n최근 3년 평균\n데이터 표\n선택된 지표\n0\n데이터 포인트\n-\nASE",
+        "svg": 0,
+        "plotly": true,
+        "world_bank_indicator": {
+          "incomplete": "A World Bank chart with a selected indicator"
+        }
+      }
+    ]
+  },
+  {
+    "service": "MindManager",
+    "route": "/research-projects/factsheet/",
+    "frames": [
+      {
+        "title": "Factsheet Map",
+        "src": "http://127.0.0.1:60946/assets/embeds/factsheet-map.html",
+        "open": null
+      }
+    ],
+    "network_failures": [],
+    "frame_document_samples": [
+      {
+        "href": "http://127.0.0.1:60946/assets/embeds/factsheet-map.html",
+        "title": "Factsheet Map.mmap",
+        "text": "Factsheet​(Year Data)\n-\nMacro Economy\n-\nBanking and Finance\nMoney Supply (M2)\ngross national saving\ngross capital formation\n-\nGovernment\n-\nexternal indebtedness\nshort-term debt\nlong-term debt\n-\nbalance of payment\nfinancial account\ncapital account\ncur",
+        "svg": 3,
+        "plotly": false
+      }
+    ]
+  },
+  {
+    "service": "YouTube",
+    "route": "/notice/annoncement/",
+    "frames": [
+      {
+        "title": "YouTube Video, [COVID-19_talk_7] Things that go against common sense",
+        "src": "https://www.youtubeeducation.com/embed/pNKGFryfKfY?embed_config=%7B%22enc%22:%22AXH1ezmq0P4Q3Y7npESzaMwAO8PzB6SDDgvxPEgD_jTNDnPzeuQwD081dYdxPyGchoFAhrWAwCZqv0tuF4Uvo_n-rHX6xlUhgFN6FSGpPEjbQcJa4ponFUbvX1-7xx6aFQVI6Mc8Bpg-q4RIuJ9OZvEZw4Pg90vZRrAUKv99Cz2Ii3kCvgDc_WrcvZOU1oFvgECC3BQjetV0Vds_Jmo%3D%22%7D&enablejsapi=1&errorlinks=1&origin=https://sites.google.com&rct=CpcBAXH1ezllu41aA7ip1cBaSB-OvtI5C3ObLmjt28XLX4PMXwtJC5c5tKa9g0ykCPJS267urQcaGr6n3T80m2u_q3XqO7YgqT21EvO4LI2i0guhpZ8HjGFusrBTyrgoC1l3JxNgfkWqoSJa-CoNJYZdIh2gpLSoeu8rAvTCVYIOjFvEhn_vyDNTGlmAJsB9arY563UDZE2Vhg%3D%3D&vl=1",
+        "open": "https://www.youtube.com/watch?v=pNKGFryfKfY"
+      }
+    ],
+    "network_failures": [],
+    "frame_document_samples": [
+      {
+        "href": "https://www.youtubeeducation.com/embed/pNKGFryfKfY?embed_config=%7B%22enc%22:%22AXH1ezmq0P4Q3Y7npESzaMwAO8PzB6SDDgvxPEgD_jTNDnPzeuQwD081dYdxPyGchoFAhrWAwCZqv0tuF4Uvo_n-rHX6xlUhgFN6FSGpPEjbQcJa4ponFUbvX1-7xx6aFQVI6Mc8Bpg-q4RIuJ9OZvEZw4Pg90vZRrAUKv99Cz2Ii3kCvgDc_WrcvZOU1oFvgECC3BQjetV0Vds_Jmo%3D%22%7D&enablejsapi=1&errorlinks=1&origin=https://sites.google.com&rct=CpcBAXH1ezllu41aA7ip1cBaSB-OvtI5C3ObLmjt28XLX4PMXwtJC5c5tKa9g0ykCPJS267urQcaGr6n3T80m2u_q3XqO7YgqT21EvO4LI2i0guhpZ8HjGFusrBTyrgoC1l3JxNgfkWqoSJa-CoNJYZdIh2gpLSoeu8rAvTCVYIOjFvEhn_vyDNTGlmAJsB9arY563UDZE2Vhg%3D%3D&vl=1",
+        "title": "[COVID-19_talk_7] Things that go against common sense_Kilkon Ko Professor - YouTube",
+        "text": "[COVID-19_talk_7] Things that go against common sense_Kilkon Ko Professor\n카오스 사이언스",
+        "svg": 3,
+        "plotly": false
+      }
+    ]
+  }
+]

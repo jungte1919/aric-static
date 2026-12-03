@@ -1,0 +1,2895 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASEAN World Bank Dashboard</title>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .dashboard-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+            overflow: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 30px 40px;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header h1 i {
+            color: #4facfe;
+        }
+
+        .header-info {
+            display: flex;
+            gap: 25px;
+            font-size: 14px;
+            color: #a0aec0;
+        }
+
+        .header-info span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* ASEAN Countries Display */
+        .asean-countries {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .country-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+            user-select: none;
+        }
+
+        .country-badge:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .country-badge.selected {
+            background: rgba(79, 172, 254, 0.3);
+            border: 2px solid #4facfe;
+            box-shadow: 0 0 10px rgba(79, 172, 254, 0.5);
+        }
+
+        .country-badge.disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .country-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        /* Search Panel */
+        .search-panel {
+            background: #f8fafc;
+            padding: 25px 40px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .search-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .search-title i {
+            color: #4facfe;
+        }
+
+        .search-container {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .search-input-wrapper {
+            position: relative;
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .search-input-wrapper > i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+            z-index: 1;
+        }
+
+        #indicatorSearch {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        #indicatorSearch:focus {
+            outline: none;
+            border-color: #4facfe;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.2);
+        }
+
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+            z-index: 1000;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            display: none;
+            max-height: 500px;
+        }
+
+        .search-results.active {
+            display: block;
+        }
+
+        .search-result-item {
+            padding: 15px 20px;
+            cursor: pointer;
+            border-bottom: 1px solid #f1f5f9;
+            transition: background 0.2s;
+        }
+
+        .search-result-item:hover {
+            background: #f0f9ff;
+        }
+
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+
+        .search-result-item .code {
+            font-family: 'Consolas', monospace;
+            background: #e0f2fe;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            color: #0369a1;
+            margin-right: 10px;
+        }
+
+        .search-result-item .name {
+            color: #334155;
+            font-size: 14px;
+        }
+
+        /* Indicator Pills */
+        .indicator-pills-container {
+            margin-top: 20px;
+        }
+
+        .indicator-pills-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #64748b;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .indicator-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .indicator-pill {
+            padding: 10px 16px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: fadeIn 0.3s ease;
+            cursor: default;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .indicator-pill .pill-code {
+            opacity: 0.8;
+            font-size: 11px;
+            font-family: monospace;
+        }
+
+        .indicator-pill .remove {
+            cursor: pointer;
+            opacity: 0.8;
+            transition: all 0.2s;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 5px;
+        }
+
+        .indicator-pill .remove:hover {
+            opacity: 1;
+            background: rgba(255,255,255,0.4);
+        }
+
+        .no-indicator-message {
+            color: #94a3b8;
+            font-style: italic;
+            padding: 25px;
+            text-align: center;
+            background: white;
+            border-radius: 12px;
+            border: 2px dashed #e2e8f0;
+        }
+
+        .no-indicator-message i {
+            font-size: 24px;
+            margin-bottom: 10px;
+            display: block;
+            color: #cbd5e1;
+        }
+
+        /* Control Panel */
+        .control-panel {
+            padding: 20px 40px;
+            background: white;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .control-group label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 4px;
+        }
+
+        .btn {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        .btn-secondary.active {
+            background: #1e293b;
+            color: white;
+        }
+
+        /* Stats Cards */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 15px;
+            padding: 20px 40px;
+            background: #f8fafc;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 18px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .stat-card .label {
+            font-size: 11px;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .stat-card .value {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        /* View Tabs */
+        .view-tabs {
+            display: flex;
+            padding: 0 40px;
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            overflow-x: auto;
+        }
+
+        .view-tab {
+            padding: 16px 25px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 14px;
+            color: #64748b;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .view-tab:hover {
+            color: #4facfe;
+            background: #f8fafc;
+        }
+
+        .view-tab.active {
+            color: #4facfe;
+            border-bottom-color: #4facfe;
+        }
+
+        /* Chart Container */
+        .chart-container {
+            padding: 30px 40px;
+            min-height: 450px;
+        }
+
+        .chart-wrapper {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .chart-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chart-title i {
+            color: #4facfe;
+        }
+
+        /* 각 지표별 독립 차트 컨테이너 */
+        .indicator-chart-container {
+            margin-bottom: 40px;
+        }
+
+        .indicator-chart-container:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 80px 40px;
+            color: #94a3b8;
+        }
+
+        .empty-state i {
+            font-size: 72px;
+            margin-bottom: 25px;
+            color: #e2e8f0;
+        }
+
+        .empty-state h3 {
+            font-size: 22px;
+            color: #475569;
+            margin-bottom: 12px;
+        }
+
+        .empty-state p {
+            font-size: 15px;
+            line-height: 1.6;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Loading */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255,255,255,0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+
+        .loading-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .loading-content {
+            text-align: center;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #e2e8f0;
+            border-top-color: #4facfe;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            color: #475569;
+            font-size: 15px;
+        }
+
+        /* Data Table */
+        .data-table-container {
+            overflow-x: auto;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .data-table th {
+            background: #f8fafc;
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #475569;
+            border-bottom: 2px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .data-table td {
+            padding: 10px 15px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .data-table tr:hover {
+            background: #f8fafc;
+        }
+
+        /* Ranking */
+        .ranking-container {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .ranking-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            border-bottom: 1px solid #f1f5f9;
+            transition: background 0.2s;
+        }
+
+        .ranking-item:hover {
+            background: #f8fafc;
+        }
+
+        .ranking-number {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            margin-right: 18px;
+            flex-shrink: 0;
+        }
+
+        .ranking-number.gold { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: white; }
+        .ranking-number.silver { background: linear-gradient(135deg, #9ca3af, #d1d5db); color: white; }
+        .ranking-number.bronze { background: linear-gradient(135deg, #b45309, #d97706); color: white; }
+        .ranking-number.normal { background: #f1f5f9; color: #64748b; }
+
+        .ranking-country {
+            flex: 1;
+            font-weight: 500;
+            color: #1e293b;
+        }
+
+        .ranking-country-ko {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-left: 8px;
+        }
+
+        .ranking-value {
+            font-weight: 600;
+            color: #4facfe;
+            font-size: 16px;
+            min-width: 100px;
+            text-align: right;
+        }
+
+        .ranking-bar {
+            width: 180px;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            margin-left: 20px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .ranking-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4facfe, #00f2fe);
+            border-radius: 4px;
+            transition: width 0.6s ease;
+        }
+
+        /* Download Panel */
+        .download-panel {
+            padding: 20px 40px;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-download {
+            padding: 10px 20px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            color: #475569;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-download:hover {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 25px 40px;
+            background: #1a1a2e;
+            color: #a0aec0;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .footer a {
+            color: #4facfe;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header, .control-panel, .chart-container, .stats-container, .search-panel {
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+
+            .header h1 {
+                font-size: 20px;
+            }
+
+            .search-input-wrapper {
+                min-width: 100%;
+            }
+
+            .ranking-bar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <div class="loading-text" id="loadingText">데이터를 불러오는 중...</div>
+        </div>
+    </div>
+
+    <div class="dashboard-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-top">
+                <h1><i class="fas fa-chart-line"></i> ASEAN World Bank Dashboard</h1>
+                <div class="header-info">
+                    <span><i class="fas fa-calendar-alt"></i> 1990 - 2024</span>
+                    <span><i class="fas fa-globe-asia"></i> <span id="selectedCountryCount">11</span>개국 선택됨</span>
+                    <span><i class="fas fa-database"></i> <span id="dataSourceLabel">World Bank WDI</span></span>
+                </div>
+            </div>
+
+            <!-- ASEAN Countries Display -->
+            <div class="asean-countries" id="aseanCountries">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+
+        <!-- Search Panel -->
+        <div class="search-panel">
+            <div class="search-title">
+                <i class="fas fa-search"></i> 지표 검색 및 추가
+            </div>
+            <div class="search-container">
+                <div class="search-input-wrapper">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="indicatorSearch" placeholder="World Bank 지표 검색 (예: GDP, population, education, unemployment, inflation...)">
+                    <div class="search-results" id="searchResults"></div>
+                </div>
+            </div>
+
+            <div class="indicator-pills-container">
+                <div class="indicator-pills-title">
+                    <i class="fas fa-tags"></i> 선택된 지표
+                </div>
+                <div class="indicator-pills" id="indicatorPills">
+                    <div class="no-indicator-message">
+                        <i class="fas fa-hand-pointer"></i>
+                        위 검색창에서 지표를 검색하고 클릭하여 추가하세요
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <div class="control-group">
+                <label>데이터 소스</label>
+                <div class="btn-group">
+                    <button class="btn btn-secondary active" onclick="setDataSource('worldbank')" id="btnWorldBank">
+                        <i class="fas fa-university"></i> World Bank
+                    </button>
+                    <button class="btn btn-secondary" onclick="setDataSource('imf')" id="btnIMF">
+                        <i class="fas fa-globe"></i> IMF
+                    </button>
+                </div>
+            </div>
+            <div class="control-group">
+                <label>Y축 스케일</label>
+                <div class="btn-group">
+                    <button class="btn btn-secondary active" onclick="setScale('linear')" id="btnLinear">
+                        <i class="fas fa-minus"></i> Linear
+                    </button>
+                    <button class="btn btn-secondary" onclick="setScale('log')" id="btnLog">
+                        <i class="fas fa-wave-square"></i> Log
+                    </button>
+                </div>
+            </div>
+            <div class="control-group">
+                <label>차트 모드</label>
+                <div class="btn-group">
+                    <button class="btn btn-secondary active" onclick="setChartMode('lines+markers')" id="btnLinesMarkers">
+                        <i class="fas fa-chart-line"></i> 선+점
+                    </button>
+                    <button class="btn btn-secondary" onclick="setChartMode('lines')" id="btnLines">
+                        <i class="fas fa-minus"></i> 선
+                    </button>
+                    <button class="btn btn-secondary" onclick="setChartMode('bar')" id="btnBar">
+                        <i class="fas fa-chart-bar"></i> 최근 3년 평균
+                    </button>
+                    <button class="btn btn-secondary" onclick="setChartMode('table')" id="btnTable">
+                        <i class="fas fa-table"></i> 데이터 표
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-container" id="statsContainer">
+            <div class="stat-card">
+                <div class="label">선택된 지표</div>
+                <div class="value" id="statIndicatorCount">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">데이터 포인트</div>
+                <div class="value" id="statDataPoints">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">ASEAN 국가</div>
+                <div class="value">11</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">분석 기간</div>
+                <div class="value">34년</div>
+            </div>
+        </div>
+
+        <!-- View Tabs -->
+        <div class="view-tabs">
+            <div class="view-tab active" onclick="switchView('timeseries')" data-view="timeseries">
+                <i class="fas fa-chart-line"></i> 시계열
+            </div>
+            <div class="view-tab" onclick="switchView('bar')" data-view="bar">
+                <i class="fas fa-chart-bar"></i> 최근 3년 평균
+            </div>
+            <div class="view-tab" onclick="switchView('heatmap')" data-view="heatmap">
+                <i class="fas fa-th"></i> 히트맵
+            </div>
+            <div class="view-tab" onclick="switchView('ranking')" data-view="ranking">
+                <i class="fas fa-trophy"></i> 랭킹
+            </div>
+            <div class="view-tab" onclick="switchView('table')" data-view="table">
+                <i class="fas fa-table"></i> 데이터 테이블
+            </div>
+        </div>
+
+        <!-- Chart Container -->
+        <div class="chart-container">
+            <div id="mainContent">
+                <div class="empty-state" id="emptyState">
+                    <i class="fas fa-chart-pie"></i>
+                    <h3>지표를 선택해주세요</h3>
+                    <p>상단 검색창에서 World Bank 지표를 검색하고 클릭하면<br>ASEAN 10개국 및 대한민국의 데이터가 자동으로 시각화됩니다.</p>
+                </div>
+
+                <div id="chartsArea" style="display: none;">
+                    <!-- 각 지표마다 독립적인 차트 컨테이너가 동적으로 생성됩니다 -->
+                    <div id="indicatorsContainer"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Download Panel -->
+        <div class="download-panel">
+            <button class="btn-download" onclick="downloadCSV()">
+                <i class="fas fa-file-csv"></i> CSV 다운로드
+            </button>
+            <button class="btn-download" onclick="downloadPNG()">
+                <i class="fas fa-image"></i> PNG 다운로드
+            </button>
+            <button class="btn-download" onclick="downloadJSON()">
+                <i class="fas fa-file-code"></i> JSON 다운로드
+            </button>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div>
+                <strong>Data Source:</strong> <a href="https://data.worldbank.org" target="_blank">World Bank Open Data</a> | 
+                <strong>API:</strong> World Bank Indicators API v2
+            </div>
+            <div>
+                Generated: 2025-12-02 14:19
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== CONSTANTS (ASEAN 국가 미리 지정) =====
+        const ASEAN_COUNTRIES = {"BRN": {"name": "Brunei Darussalam", "name_ko": "브루나이", "color": "#1f77b4"}, "KHM": {"name": "Cambodia", "name_ko": "캄보디아", "color": "#ff7f0e"}, "IDN": {"name": "Indonesia", "name_ko": "인도네시아", "color": "#2ca02c"}, "LAO": {"name": "Lao PDR", "name_ko": "라오스", "color": "#d62728"}, "MYS": {"name": "Malaysia", "name_ko": "말레이시아", "color": "#9467bd"}, "MMR": {"name": "Myanmar", "name_ko": "미얀마", "color": "#8c564b"}, "PHL": {"name": "Philippines", "name_ko": "필리핀", "color": "#e377c2"}, "SGP": {"name": "Singapore", "name_ko": "싱가포르", "color": "#7f7f7f"}, "THA": {"name": "Thailand", "name_ko": "태국", "color": "#bcbd22"}, "VNM": {"name": "Vietnam", "name_ko": "베트남", "color": "#17becf"}, "KOR": {"name": "Korea, Rep.", "name_ko": "대한민국", "color": "#ff6b6b"}};
+        const ASEAN_CODES = ["BRN", "KHM", "IDN", "LAO", "MYS", "MMR", "PHL", "SGP", "THA", "VNM", "KOR"];
+        const START_YEAR = 1990;
+        const END_YEAR = 2024;
+
+        // World Bank API
+        const WB_API_BASE = 'https://api.worldbank.org/v2';
+        
+        // IMF API - DataMapper API (공식 문서 기준)
+        // 형식: /api/v1/{indicator}/{country}?periods=2015,2016,...
+        const IMF_API_BASE = 'https://www.imf.org/external/datamapper/api/v1';
+        const IMF_SDMX_API = 'https://sdmxcentral.imf.org/ws/public/sdmxapi/rest';
+        
+        // CORS 우회를 위한 프록시 빌더 목록 (순차 시도)
+        // 일부는 raw JSON, 일부는 {contents: string} 형태를 반환하므로 파서가 필요
+        const PROXY_BUILDERS = [
+            {
+                name: "corsproxy.io",
+                build: (url) => `https://corsproxy.io/?${encodeURIComponent(url)}`,
+                parse: async (resp) => resp.json()
+            },
+            {
+                name: "allorigins.raw",
+                build: (url) => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
+                parse: async (resp) => resp.json()
+            },
+            {
+                name: "allorigins.get",
+                build: (url) => `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`,
+                parse: async (resp) => {
+                    const obj = await resp.json();
+                    return JSON.parse(obj.contents);
+                }
+            },
+            {
+                name: "thingproxy",
+                build: (url) => `https://thingproxy.freeboard.io/fetch/${url}`,
+                parse: async (resp) => resp.json()
+            },
+            {
+                name: "direct",
+                build: (url) => url,
+                parse: async (resp) => resp.json()
+            }
+        ];
+        
+        // 프록시를 순차 시도하며 fetch (JSON 응답 기대)
+        async function fetchWithFallback(targetUrl, statusEl) {
+            let lastErr = null;
+            for (const proxy of PROXY_BUILDERS) {
+                const url = proxy.build(targetUrl);
+                try {
+                    if (statusEl) {
+                        statusEl.textContent = `[${proxy.name}]로 시도 중...`;
+                    }
+                    console.log(`[fetchWithFallback] Trying proxy: ${proxy.name}`, url);
+                    const resp = await fetch(url);
+                    if (!resp.ok) {
+                        throw new Error(`HTTP ${resp.status}`);
+                    }
+                    const json = await proxy.parse(resp);
+                    if (json) {
+                        console.log(`[fetchWithFallback] Success with proxy: ${proxy.name}`);
+                        return json;
+                    }
+                    throw new Error("JSON 파싱 실패");
+                } catch (err) {
+                    lastErr = err;
+                    console.warn("[fetchWithFallback] proxy failed:", proxy.name, url, err);
+                }
+            }
+            throw lastErr || new Error("모든 프록시 시도 실패");
+        }
+
+        // 지표 캐시
+        let allIndicatorsCache = null;
+        
+        // World Bank 인기 지표 목록 (즉시 검색 가능) - 확실히 데이터가 있는 지표들
+        const popularIndicators = [
+            {id: 'NY.GDP.MKTP.CD', value: 'GDP (current US$)'},
+            {id: 'NY.GDP.PCAP.CD', value: 'GDP per capita (current US$)'},
+            {id: 'SP.POP.TOTL', value: 'Population, total'},
+            {id: 'NY.GDP.MKTP.KD.ZG', value: 'GDP growth (annual %)'},
+            {id: 'SP.DYN.LE00.IN', value: 'Life expectancy at birth, total (years)'},
+            {id: 'SE.PRM.ENRR', value: 'School enrollment, primary (% gross)'},
+            {id: 'SL.UEM.TOTL.ZS', value: 'Unemployment, total (% of total labor force)'},
+            {id: 'FP.CPI.TOTL.ZG', value: 'Inflation, consumer prices (annual %)'},
+            {id: 'IT.NET.USER.ZS', value: 'Individuals using the Internet (% of population)'},
+            {id: 'SH.XPD.CHEX.GD.ZS', value: 'Current health expenditure (% of GDP)'},
+            {id: 'SH.H2O.BASW.ZS', value: 'People using at least basic drinking water services (% of population)'},
+            {id: 'EG.ELC.ACCS.ZS', value: 'Access to electricity (% of population)'},
+            {id: 'SE.ADT.LITR.ZS', value: 'Literacy rate, adult total (% of people ages 15 and above)'},
+            {id: 'SH.DYN.MORT', value: 'Mortality rate, under-5 (per 1,000 live births)'},
+            {id: 'EN.ATM.CO2E.PC', value: 'CO2 emissions (metric tons per capita)'},
+            {id: 'NY.GNS.ICTR.ZS', value: 'Gross savings (% of GDP)'},
+            {id: 'NE.TRD.GNFS.ZS', value: 'Trade (% of GDP)'},
+            {id: 'SI.POV.GINI', value: 'GINI index (World Bank estimate)'},
+            {id: 'NY.GDP.PCAP.KD', value: 'GDP per capita (constant 2015 US$)'},
+            {id: 'SP.DYN.IMRT.IN', value: 'Mortality rate, infant (per 1,000 live births)'},
+            {id: 'NY.GDP.PCAP.PP.CD', value: 'GDP per capita, PPP (current international $)'},
+            {id: 'SP.POP.GROW', value: 'Population growth (annual %)'},
+            {id: 'NY.GDP.DEFL.KD.ZG', value: 'Inflation, GDP deflator (annual %)'},
+            {id: 'NY.ADJ.NNTY.PC.CD', value: 'Adjusted net national income per capita (current US$)'},
+            // 251215 지표 신규 추가_지윤
+            {id: 'BN.CAB.XOKA.CD', value: 'Current account balance (BoP, current US$)'},
+            {id: 'BN.TRF.KOGT.CD', value: 'Net capital account (BoP, current US$)'},
+            {id: 'BN.FIN.TOTL.CD', value: 'Net financial account (BoP, current US$)'},
+            {id: 'DT.DOD.DLXF.CD', value: 'External debt stocks, long-term (DOD, current US$)'},
+            {id: 'DT.DOD.DSTC.CD', value: 'External debt stocks, short-term (DOD, current US$)'},
+            {id: 'NE.GDI.TOTL.KD', value: 'Gross capital formation (constant 2015 US$)'},
+            {id: 'NY.GNS.ICTR.CD', value: 'Gross savings (current US$)'},
+            {id: 'NE.EXP.GNFS.ZS', value: 'Exports of goods and services (% of GDP)'},
+            {id: 'NE.IMP.GNFS.ZS', value: 'Imports of goods and services (% of GDP)'},
+            {id: 'SP.POP.1564.TO.ZS', value: 'Population ages 15-64 (% of total population)'},
+            {id: 'NV.AGR.TOTL.ZS', value: 'Agriculture, forestry, and fishing, value added (% of GDP)'},
+            {id: 'NV.IND.MANF.ZS', value: 'Manufacturing, value added (% of GDP)'},
+            {id: 'NV.SRV.TOTL.ZS', value: 'Services, value added (% of GDP)'}
+        ];
+        
+        async function loadAllIndicators() {
+            if (allIndicatorsCache) return allIndicatorsCache;
+            
+            try {
+                showLoading('지표 목록을 불러오는 중...');
+                // 모든 지표 목록 가져오기
+                let allIndicators = [...popularIndicators];
+                let page = 1;
+                const maxPages = 5; // 최대 500개 지표 로드
+                
+                while (page <= maxPages) {
+                    const url = `${WB_API_BASE}/sources/2/series?format=json&per_page=100&page=${page}`;
+                    const response = await fetch(url);
+                    
+                    if (!response.ok) break;
+                    
+                    const json = await response.json();
+                    if (!json || json.length < 2 || !json[1] || json[1].length === 0) break;
+                    
+                    json[1].forEach(item => {
+                        // 중복 제거
+                        if (!allIndicators.find(ind => ind.id === item.id)) {
+                            allIndicators.push({
+                                id: item.id,
+                                value: item.name || item.value || ''
+                            });
+                        }
+                    });
+                    
+                    if (json[1].length < 100) break; // 마지막 페이지
+                    page++;
+                }
+                
+                allIndicatorsCache = allIndicators;
+                hideLoading();
+                return allIndicators;
+            } catch (error) {
+                console.error('Error loading indicators:', error);
+                hideLoading();
+                // 에러 시 인기 지표만 반환
+                return popularIndicators;
+            }
+        }
+
+        // IMF 국가 코드 매핑 (ISO3 -> IMF 코드)
+        // IMF DataMapper API는 ISO 3자리 코드를 사용합니다 (예: KOR, USA, JPN)
+        // 일부 국가는 IMF에서 다른 코드를 사용할 수 있으므로 매핑 유지
+        const IMF_COUNTRY_MAP = {
+            'BRN': 'BRN',  // Brunei 
+            'KHM': 'KHM',  // Cambodia
+            'IDN': 'IDN',  // Indonesia
+            'LAO': 'LAO',  // Lao PDR
+            'MYS': 'MYS',  // Malaysia
+            'MMR': 'MMR',  // Myanmar
+            'PHL': 'PHL',  // Philippines
+            'SGP': 'SGP',  // Singapore
+            'THA': 'THA',  // Thailand
+            'VNM': 'VNM',  // Vietnam
+            'KOR': 'KOR'   // Korea, Rep. 
+        };
+        
+        // IMF DataMapper 주요 지표 목록
+        // IMF DataMapper API에서 제공하는 실제 지표 코드 사용
+        const IMF_POPULAR_INDICATORS = [
+            {id: 'NGDP_RPCH', value: 'Real GDP growth (Percent change)'},
+            {id: 'NGDPD', value: 'GDP, current prices (U.S. dollars)'},
+            {id: 'NGDPDPC', value: 'GDP per capita, current prices (U.S. dollars)'},
+            {id: 'PPPGDP', value: 'GDP, current prices'},
+            {id: 'PPPPC', value: 'GDP per capita, current prices'},
+            {id: 'PPPSH', value: 'GDP based on PPP, share of world'},
+            {id: 'PPPEX', value: 'Implied PPP conversion rate'},
+            {id: 'PCPIPCH', value: 'Inflation rate, average consumer prices'},
+            {id: 'PCPIEPCH', value: 'Inflation rate, end of period consumer prices'},
+            {id: 'LP', value: 'Population (Millions of people)'},
+            {id: 'BCA', value: 'Current account balance (U.S. dollars)'},
+            {id: 'BCA_NGDPD', value: 'Current account balance (Percent of GDP)'},
+            {id: 'LUR', value: 'Unemployment rate'},
+            {id: 'GGXCNL_NGDP', value: 'General government net lending/borrowing'},
+            {id: 'GGXWDG_NGDP', value: 'General government gross debt'},
+            {id: 'rev', value: 'Government revenue, percent of GDP'},
+            {id: 'exp', value: 'Government expenditure, percent of GDP'},
+            {id: 'prim_exp', value: 'Government primary expenditure, percent of GDP'},
+            {id: 'ie', value: 'Interest paid on public debt, percent of GDP'},
+            {id: 'pb', value: 'Government primary balance, percent of GDP'},
+            {id: 'd', value: 'Gross public debt, percent of GDP'},
+            {id: 'rgc', value: 'Real GDP growth rate, percent'},
+            {id: 'rltir', value: 'Real long term government bond yield, percent'},
+            // dataset SPRLU
+            {id: 'extensive', value: 'Extensive Margin'},
+            {id: 'intensive', value: 'Intensive Margin'},
+            {id: 'total_theil', value: 'Export Diversification Index'},
+            {id: 'SITC1_0', value: 'Food and live animals'},
+            {id: 'SITC1_1', value: 'Beverages and tobacco'},
+            {id: 'SITC1_2', value: 'Crude materials, inedible, except fuels'},
+            {id: 'SITC1_3', value: 'Mineral fuels, lubricants and related materials'},
+            {id: 'SITC1_4', value: 'Animal and vegetable oils and fats'},
+            {id: 'SITC1_5', value: 'Chemicals'},
+            {id: 'SITC1_6', value: 'Manufact goods classified chiefly by material'},
+            {id: 'SITC1_7', value: 'Machinery and transport equipment'},
+            {id: 'SITC1_8', value: 'Miscellaneous manufactured articles'},
+            {id: 'SITC1_9', value: 'Commodity & transactions not classified accord to kind'},
+            {id: 'SITC1_total', value: 'Export Quality Index'},
+            //dataset CF
+            {id: 'DirectAbroad', value: 'Direct Investment Abroad'},
+            {id: 'DirectIn', value: 'Direct Investment In Country'},
+            {id: 'PrivInexDI', value: 'Private Inflows excluding Direct Investment'},
+            {id: 'PrivInexDIGDP', value: 'Private Inflows excluding Direct Investment (% of GDP)'},
+            {id: 'PrivOutexDI', value: 'Private Outflows excluding Direct Investment'},
+            {id: 'PrivOutexDIGDP', value: 'Private Outflows excluding Direct Investment (% of GDP)'},
+            {id: 'Portfa', value: 'Portfolio Investment Assets'},
+            {id: 'Portfl', value: 'Portfolio Investment Liabilities'},
+            {id: 'EquityA', value: 'Equity Securities Assets'},
+            {id: 'EquityL', value: 'Equity Securities Liabilities'},
+            {id: 'DebtA', value: 'Debt Securities Assets'},
+            {id: 'DebtL', value: 'Debt Securities Liabilities'},
+            {id: 'OtherGov', value: 'Proxy for Official Other Investment Liabilities'},
+            {id: 'OtherA', value: 'Other Investment Assets'},
+            {id: 'OtherL', value: 'Other Investment Liabilities'},
+            {id: 'Deriv', value: 'Financial Derivatives'},
+            {id: 'DebtForg', value: 'Debt Forgiveness'},
+            {id: 'GDP', value: 'Nominal GDP'},
+            // dataset CL
+            {id: 'ka_new', value: 'Overall Openness Index (all asset categories)'},
+            {id: 'ka_in', value: 'Openness of Capital Inflows Index  (1=fully liberalized)'},
+            {id: 'ka_out', value: 'Openness of Capital Outflows Index   (1=fully liberalized)'},
+            {id: 'FM_ka', value: 'Financial Market Openness Index (equity, bond, money market, collective investment, derivates) 1=fully liberalized'},
+            {id: 'Nonres_ka', value: 'Nonresident Openness Index (1=fully liberalized)'},
+            {id: 'Res_ka', value: 'Resident Openness Index (1=fully liberalized)'},
+            {id: 'Ka_eq', value: 'Equity openness index (1=fully liberalized)'},
+            {id: 'Ka_bo', value: 'Bond openness index (1=fully liberalized)'},
+            {id: 'Ka_mm', value: 'Money market openness index (1=fully liberalized)'},
+            {id: 'Ka_ci', value: 'Collective investment openness index (1=fully liberalized)'},
+            {id: 'Ka_dr', value: 'Derivative investment openness index (1=fully liberalized)'},
+            {id: 'Ka_cc', value: 'Commercial credit openness index (1=fully liberalized)'},
+            {id: 'Ka_fc', value: 'Financial credit openness index (1=fully liberalized)'},
+            {id: 'Ka_gu', value: 'Guarantee openness index (1=fully liberalized)'},
+            {id: 'Ka_di', value: 'Direct investment openness index (1=fully liberalized)'},
+            {id: 'ka_ldi', value: 'Direct investment liquidation openness index (1=fully liberalized)'},
+            {id: 'ka_ret', value: 'Real estate capital transaction openness index (1=fully liberalized)'},
+            {id: 'ka_pct', value: 'Personal capital transaction openness index (1=fully liberalized)'},
+            // dataset ARA
+            {id: 'Reserves_ARA', value: 'Ratio of reserve/ARA metric'},
+            {id: 'Reserves_M2', value: 'Reserves/Broad Money'},
+            {id: 'Reserves_STD', value: 'Reserves/Short-term Debt (STD)'},
+            {id: 'Reserves_M', value: 'Reserve/(Import/12)'},
+            // dataset GD
+            {id: 'GRB_dummy', value: 'Gender Budgeting Indicator'},
+            {id: 'GDI_TC', value: 'Gender Development Index (GDI) Time Consistent'},
+            {id: 'GII_TC', value: 'Gender Inequality Index (GII) Time Consistent'},
+            // dataset DEBT
+            {id: 'DEBT1', value: 'DEBT'},
+            // dataset GDD(Global Debt Database)
+            {id: 'Privatedebt_all', value: 'Private debt, all instrument (% of GDP)'},
+            {id: 'HH_ALL', value: 'Household debt, all instruments (% of GDP)'},
+            {id: 'NFC_ALL', value: 'Nonfinancial corporate debt, all instruments (% of GDP)'},
+            {id: 'PVD_LS', value: 'Private debt, loans and debt securities (% of GDP)'},
+            {id: 'HH_LS', value: 'Household debt, loans and debt securities (% of GDP)'},
+            {id: 'NFC_LS', value: 'Nonfinancial corporate debt, loans and debt securities (% of GDP)'},
+            {id: 'PS_DEBT_GDP', value: 'Public Sector Debt (% of GDP)'},
+            {id: 'NFPS_DEBT_GDP', value: 'Nonfinancial Public Sector Debt (% of GDP)'},
+            {id: 'GG_DEBT_GDP', value: 'General Government Debt (% of GDP)'},
+            {id: 'CG_DEBT_GDP', value: 'Central Government Debt (% of GDP)'},
+            // dataset FM(Fiscal Monitor)
+            {id: 'GGXCNL_G01_GDP_PT', value: 'Net lending/borrowing (also referred as overall balance)'},
+            {id: 'GGXONLB_G01_GDP_PT', value: 'Primary net lending/borrowing (also referred as primary balance)'},
+            {id: 'GGCB_G01_PGDP_PT', value: 'Cyclically adjusted balance'},
+            {id: 'GGCBP_G01_PGDP_PT', value: 'Cyclically adjusted primary balance'},
+            {id: 'GGR_G01_GDP_PT', value: 'Revenue'},
+            {id: 'G_X_G01_GDP_PT', value: 'Expenditure'},
+            {id: 'G_XWDG_G01_GDP_PT', value: 'Gross debt position'},
+            {id: 'GGXWDN_G01_GDP_PT', value: 'Net debt'},
+            {id: 'NGDP_R_PCH', value: 'Real GDP Growth'},
+            // dataset AFRREO
+            {id: 'PCPI_PCH', value: 'Consumer Prices, Average (Annual % Change)'},
+            {id: 'GGX_GDP', value: 'Government Expenditure (% of GDP)'},
+            {id: 'GGXCNL_GDP', value: 'Overall Fiscal Balance, Including Grants (% of GDP)'},
+            {id: 'TTT', value: 'Terms of trade (Index, 2010 = 100)'},
+            {id: 'PPPSH', value: 'GDP based on PPP, share of world'},
+            {id: 'PCPIEPCH', value: 'Inflation rate, end of period consumer prices'},
+            {id: 'PCPIE_PCH', value: 'Consumer Prices, End of Period (Annual % Change)'},
+            // dataset FR_FC
+            {id: 'FR_ind', value: 'Fiscal Rule Indicator'},
+            {id: 'FC_dummy', value: 'Fiscal Council Indicator'},
+            // dataset AIPI
+            {id: 'AI_PI', value: 'AI Preparedness Index'},
+            {id: 'DI', value: 'Digital Infrastructure'},
+            {id: 'IEI', value: 'Innovation and Economic Integration'},
+            {id: 'HCLMP', value: 'Human Capital and Labor Market Policies'},
+            {id: 'RE', value: 'Regulation and Ethics'}
+        ];
+        
+        // ===== STATE =====
+        let currentScale = 'linear';
+        let currentView = 'timeseries';
+        let chartMode = 'lines+markers';
+        let currentDataSource = 'worldbank';  // 'worldbank' or 'imf'
+        let selectedIndicators = {};  // { code: { name, data, source } }
+        let imfIndicatorsCache = null;
+        let selectedCountries = new Set(ASEAN_CODES);  // 기본적으로 모든 국가 선택
+
+        // ===== INITIALIZATION =====
+        document.addEventListener('DOMContentLoaded', function() {
+            renderAseanCountries();
+            setupSearch();
+            // 초기 선택된 국가 수 업데이트
+            document.getElementById('selectedCountryCount').textContent = selectedCountries.size;
+        });
+
+        // ===== RENDER ASEAN COUNTRIES IN HEADER =====
+        function renderAseanCountries() {
+            const container = document.getElementById('aseanCountries');
+            container.innerHTML = ASEAN_CODES.map(code => {
+                const country = ASEAN_COUNTRIES[code];
+                const isSelected = selectedCountries.has(code);
+                return `
+                    <div class="country-badge ${isSelected ? 'selected' : 'disabled'}" 
+                         onclick="toggleCountry('${code}')" 
+                         title="${isSelected ? '클릭하여 제외' : '클릭하여 포함'}">
+                        <span class="country-dot" style="background: ${country.color}"></span>
+                        <span>${country.name_ko}</span>
+                        ${isSelected ? '<i class="fas fa-check" style="margin-left: 5px; font-size: 10px;"></i>' : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ===== TOGGLE COUNTRY SELECTION =====
+        window.toggleCountry = function(countryCode) {
+            if (selectedCountries.has(countryCode)) {
+                selectedCountries.delete(countryCode);
+            } else {
+                selectedCountries.add(countryCode);
+            }
+            
+            // 최소 1개 국가는 선택되어 있어야 함
+            if (selectedCountries.size === 0) {
+                selectedCountries.add(countryCode);
+                alert('최소 1개 국가는 선택되어 있어야 합니다.');
+                return;
+            }
+            
+            // 선택된 국가 수 업데이트
+            document.getElementById('selectedCountryCount').textContent = selectedCountries.size;
+            
+            renderAseanCountries();
+            
+            // 차트 다시 렌더링
+            if (Object.keys(selectedIndicators).length > 0) {
+                renderAllCharts();
+            }
+        }
+
+        // ===== SEARCH FUNCTIONALITY =====
+        async function searchIndicators(query) {
+            if (currentDataSource === 'imf') {
+                return searchIMFIndicators(query);
+            }
+            
+            if (query.length < 2) {
+                // 검색어가 짧으면 인기 지표만 표시
+                return popularIndicators.slice(0, 10);
+            }
+            
+            try {
+                const allIndicators = await loadAllIndicators();
+                const queryLower = query.toLowerCase();
+                
+                // 클라이언트 사이드 필터링
+                const filtered = allIndicators.filter(ind => 
+                    ind.id.toLowerCase().includes(queryLower) || 
+                    ind.value.toLowerCase().includes(queryLower)
+                ).slice(0, 25);
+                
+                // 인기 지표도 포함
+                const popularMatches = popularIndicators.filter(ind =>
+                    ind.id.toLowerCase().includes(queryLower) || 
+                    ind.value.toLowerCase().includes(queryLower)
+                );
+                
+                // 인기 지표를 먼저 보여주고 나머지를 추가
+                const result = [...popularMatches];
+                filtered.forEach(ind => {
+                    if (!result.find(r => r.id === ind.id)) {
+                        result.push(ind);
+                    }
+                });
+                
+                return result.slice(0, 25);
+            } catch (error) {
+                console.error('Search error:', error);
+                // 에러 시 인기 지표에서 검색
+                const queryLower = query.toLowerCase();
+                return popularIndicators.filter(ind => 
+                    ind.id.toLowerCase().includes(queryLower) || 
+                    ind.value.toLowerCase().includes(queryLower)
+                ).slice(0, 25);
+            }
+        }
+        
+        async function searchIMFIndicators(query) {
+            const queryLower = query.toLowerCase().trim();
+            
+            if (!imfIndicatorsCache) {
+                imfIndicatorsCache = IMF_POPULAR_INDICATORS;
+            }
+            
+            // 검색어가 없을 때: 전체 리스트를 반환 (개수 제한 해제)
+            if (!queryLower) {
+                return imfIndicatorsCache; 
+            }
+            
+            // 검색 시: 검색어가 포함된 '모든' 지표를 반환
+            return imfIndicatorsCache.filter(ind => 
+                ind.id.toLowerCase().includes(queryLower) || 
+                ind.value.toLowerCase().includes(queryLower)
+            ); // .slice(0, 25)를 제거하여 전체 결과를 보여줌
+        }
+        function setupSearch() {
+            const searchInput = document.getElementById('indicatorSearch');
+            const searchResults = document.getElementById('searchResults');
+            let debounceTimer;
+
+            // 검색창 포커스 시 인기 지표 표시
+            searchInput.addEventListener('focus', async function() {
+                const query = this.value.toLowerCase().trim();
+                if (query.length === 0) {
+                    // 검색어가 없으면 인기 지표 표시
+                    const popular = await searchIndicators('');
+                    if (popular.length > 0) {
+                        searchResults.innerHTML = popular.map(ind => {
+                            const escapedName = ind.value.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+                            return `
+                                <div class="search-result-item" onclick="addIndicator('${ind.id}', &quot;${escapedName}&quot;)">
+                                    <span class="code">${ind.id}</span>
+                                    <span class="name">${ind.value}</span>
+                                </div>
+                            `;
+                        }).join('');
+                        searchResults.classList.add('active');
+                    }
+                }
+            });
+
+            searchInput.addEventListener('input', async function() {
+                clearTimeout(debounceTimer);
+                const query = this.value.toLowerCase().trim();
+
+                // 검색어가 없거나 1자일 때도 인기 지표 표시
+                if (query.length === 0) {
+                    const popular = await searchIndicators('');
+                    if (popular.length > 0) {
+                        searchResults.innerHTML = popular.map(ind => {
+                            const escapedName = ind.value.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+                            return `
+                                <div class="search-result-item" onclick="addIndicator('${ind.id}', &quot;${escapedName}&quot;)">
+                                    <span class="code">${ind.id}</span>
+                                    <span class="name">${ind.value}</span>
+                                </div>
+                            `;
+                        }).join('');
+                        searchResults.classList.add('active');
+                    }
+                    return;
+                }
+
+                debounceTimer = setTimeout(async () => {
+                    const filtered = await searchIndicators(query);
+
+                    if (filtered.length > 0) {
+                        searchResults.innerHTML = filtered.map(ind => {
+                            const escapedName = ind.value.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+                            return `
+                                <div class="search-result-item" onclick="addIndicator('${ind.id}', &quot;${escapedName}&quot;)">
+                                    <span class="code">${ind.id}</span>
+                                    <span class="name">${ind.value}</span>
+                                </div>
+                            `;
+                        }).join('');
+                        searchResults.classList.add('active');
+                    } else {
+                        searchResults.innerHTML = '<div class="search-result-item"><span class="name">검색 결과가 없습니다</span></div>';
+                        searchResults.classList.add('active');
+                    }
+                }, 200);
+            });
+
+            document.addEventListener('click', function(e) {
+                if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+                    searchResults.classList.remove('active');
+                }
+            });
+        }
+
+        // ===== INDICATOR MANAGEMENT =====
+        async function addIndicator(code, name) {
+            document.getElementById('indicatorSearch').value = '';
+            document.getElementById('searchResults').classList.remove('active');
+
+            if (selectedIndicators[code]) {
+                alert('이미 추가된 지표입니다.');
+                return;
+            }
+
+            showLoading(`"${name}" 데이터를 불러오는 중...`);
+
+            try {
+                console.log(`Adding indicator: ${code} - ${name} from ${currentDataSource}`);
+                const data = await fetchIndicatorData(code);
+
+                console.log('Fetched data:', data);
+
+                if (data && hasValidData(data)) {
+                    selectedIndicators[code] = {
+                        name: name,
+                        data: data,
+                        source: currentDataSource
+                    };
+
+                    updateIndicatorPills();
+                    updateStats();
+                    
+                    // chartsArea를 먼저 표시한 후 차트 렌더링
+                    document.getElementById('emptyState').style.display = 'none';
+                    document.getElementById('chartsArea').style.display = 'block';
+                    
+                    hideLoading();
+                    
+                    // 약간의 지연 후 차트 렌더링 (DOM 업데이트 대기)
+                    setTimeout(() => {
+                        renderAllCharts();
+                    }, 100);
+
+                    console.log('Indicator added successfully');
+                } else {
+                    console.warn('No valid data for indicator:', code);
+                    let errorMsg = `해당 지표("${name}")에 대한 ASEAN 국가 데이터를 찾을 수 없습니다.\n\n`;
+                    errorMsg += `가능한 원인:\n`;
+                    errorMsg += `1. 해당 지표가 ASEAN 국가에 대해 데이터를 제공하지 않을 수 있습니다.\n`;
+                    errorMsg += `2. 데이터가 ${START_YEAR}-${END_YEAR} 기간에 없을 수 있습니다.\n`;
+                    errorMsg += `3. API에서 데이터를 가져오는 중 문제가 발생했을 수 있습니다.\n\n`;
+                    errorMsg += `다른 지표를 선택해보시거나, 브라우저 개발자 도구(F12)의 콘솔에서 상세 정보를 확인해주세요.`;
+                    alert(errorMsg);
+                    hideLoading();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                let errorMsg = '데이터를 불러오는 중 오류가 발생했습니다.';
+                if (error.message) {
+                    errorMsg += '\n\n오류 내용: ' + error.message;
+                }
+                errorMsg += '\n\n다음을 확인해주세요:';
+                errorMsg += '\n1. 인터넷 연결 상태';
+                errorMsg += `\n2. ${currentDataSource === 'worldbank' ? 'World Bank' : 'IMF'} API 서버 상태`;
+                errorMsg += '\n3. 브라우저 콘솔(F12)에서 상세 오류 확인';
+                alert(errorMsg);
+                hideLoading();
+            }
+        }
+
+        function hasValidData(data) {
+            if (!data || typeof data !== 'object') {
+                console.log('hasValidData: data is invalid', data);
+                return false;
+            }
+            
+            const countriesWithData = Object.keys(data).filter(code => {
+                const country = data[code];
+                const hasValues = country && country.values && Array.isArray(country.values) && country.values.length > 0;
+                if (!hasValues && country) {
+                    console.log(`Country ${code} (${country.name_ko}) has no valid data:`, {
+                        years: country.years?.length || 0,
+                        values: country.values?.length || 0
+                    });
+                }
+                return hasValues;
+            });
+            
+            console.log('hasValidData check:', {
+                totalCountries: Object.keys(data).length,
+                countriesWithData: countriesWithData.length,
+                countries: countriesWithData
+            });
+            
+            return countriesWithData.length > 0;
+        }
+
+        function removeIndicator(code) {
+            delete selectedIndicators[code];
+            updateIndicatorPills();
+            updateStats();
+
+            if (Object.keys(selectedIndicators).length === 0) {
+                document.getElementById('emptyState').style.display = 'block';
+                document.getElementById('chartsArea').style.display = 'none';
+            } else {
+                renderAllCharts();
+            }
+        }
+
+        function updateIndicatorPills() {
+            const container = document.getElementById('indicatorPills');
+            const codes = Object.keys(selectedIndicators);
+
+            if (codes.length === 0) {
+                container.innerHTML = `
+                    <div class="no-indicator-message">
+                        <i class="fas fa-hand-pointer"></i>
+                        위 검색창에서 지표를 검색하고 클릭하여 추가하세요
+                    </div>
+                `;
+            } else {
+                container.innerHTML = codes.map(code => `
+                    <div class="indicator-pill">
+                        <span>${selectedIndicators[code].name.substring(0, 50)}${selectedIndicators[code].name.length > 50 ? '...' : ''}</span>
+                        <span class="pill-code">(${code})</span>
+                        <span class="remove" onclick="removeIndicator('${code}')" title="제거">
+                            <i class="fas fa-times"></i>
+                        </span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // ===== DATA FETCHING =====
+        async function fetchIndicatorData(indicatorCode) {
+            if (currentDataSource === 'imf') {
+                return await fetchIMFIndicatorData(indicatorCode);
+            } else {
+                return await fetchWorldBankIndicatorData(indicatorCode);
+            }
+        }
+        
+        // ===== WORLD BANK API =====
+        async function fetchWorldBankIndicatorData(indicatorCode) {
+            try {
+                console.log(`Fetching World Bank data for indicator: ${indicatorCode}`);
+                console.log(`Date range: ${START_YEAR} to ${END_YEAR}`);
+                
+                // 국가별로 개별 호출 (더 안정적)
+                // 한 번에 모든 국가를 호출하는 대신, 국가별로 나눠서 호출
+                let allData = [];
+                
+                
+                try {
+                    const countries = ASEAN_CODES.join(';');
+                    const query = new URLSearchParams({
+                        format: 'json', per_page: 1000, date: START_YEAR + ':' + END_YEAR
+                    });
+                    const url = WB_API_BASE + '/country/' + countries + '/indicator/' + indicatorCode + '?' + query;
+                    const response = await fetch(url, {signal: AbortSignal.timeout(12000)});
+                    const records = response.ok ? (await response.json())?.[1] : null;
+                    if (Array.isArray(records)) {
+                        const byCountry = new Set(records.map(record => record?.countryiso3code));
+                        if (ASEAN_CODES.every(country => byCountry.has(country))) {
+                            allData = records.filter(record => record && ASEAN_CODES.includes(record.countryiso3code))
+                                .map(record => ({...record, country: {...record.country, id: record.countryiso3code}}));
+                        }
+                    }
+                } catch (error) {
+                    console.warn('World Bank batch request failed:', error);
+                }
+                for (const countryCode of (allData.length ? [] : ASEAN_CODES)) {
+                    try {
+                        const url = `${WB_API_BASE}/country/${countryCode}/indicator/${indicatorCode}?format=json&per_page=1000&date=${START_YEAR}:${END_YEAR}`;
+                        
+                        console.log(`Fetching data for ${countryCode}: ${url}`);
+                        
+                        let response;
+                        try {
+                            response = await fetch(url);
+                        } catch (fetchError) {
+                            console.warn(`Failed to fetch data for ${countryCode}:`, fetchError);
+                            continue; // 해당 국가는 스킵하고 다음 국가로
+                        }
+                        
+                        if (!response.ok) {
+                            console.warn(`HTTP ${response.status} for ${countryCode}`);
+                            continue;
+                        }
+                        
+                        const json = await response.json();
+                        console.log(`Response for ${countryCode}:`, json);
+                        
+                        // 에러 메시지 체크
+                        if (json && Array.isArray(json) && json[0] && json[0].message) {
+                            console.warn(`API error for ${countryCode}:`, json[0].message);
+                            continue;
+                        }
+                        
+                        // 데이터 배열 체크
+                        if (json && Array.isArray(json) && json.length >= 2 && json[1] && Array.isArray(json[1])) {
+                            const records = json[1];
+                            // 각 레코드에 국가 코드 정보 추가 (개별 호출이므로)
+                            records.forEach(record => {
+                                if (record) {
+                                    // 국가 코드가 없거나 다른 경우 명시적으로 설정
+                                    if (!record.country || !record.country.id) {
+                                        record.country = { id: countryCode, value: countryCode };
+                                    }
+                                    // 국가 코드가 다른 경우에도 현재 호출한 국가 코드로 설정
+                                    record.country.id = countryCode;
+                                }
+                            });
+                            allData = allData.concat(records);
+                            console.log(`Added ${records.length} records for ${countryCode}`);
+                        } else {
+                            console.warn(`Unexpected response structure for ${countryCode}:`, json);
+                        }
+                    } catch (error) {
+                        console.error(`Error fetching data for ${countryCode}:`, error);
+                        continue;
+                    }
+                }
+                
+                console.log(`Total records fetched: ${allData.length}`);
+                
+                if (allData.length === 0) {
+                    console.warn(`No data found for indicator: ${indicatorCode}`);
+                    return null;
+                }
+
+                const processedData = {};
+                
+                // 모든 국가 초기화
+                ASEAN_CODES.forEach(code => {
+                    processedData[code] = {
+                        name: ASEAN_COUNTRIES[code].name,
+                        name_ko: ASEAN_COUNTRIES[code].name_ko,
+                        color: ASEAN_COUNTRIES[code].color,
+                        years: [],
+                        values: []
+                    };
+                });
+
+                allData.forEach(item => {
+                    if (!item) return;
+                    
+                    const countryCode = item.country?.id || item.country?.value;
+                    const year = item.date ? parseInt(item.date) : null;
+                    const value = item.value;
+
+                    // 디버깅: 문제가 있는 레코드 확인
+                    if (!countryCode || !ASEAN_CODES.includes(countryCode)) {
+                        if (allData.indexOf(item) < 5) { // 처음 5개만 로그
+                            console.log('Skipping record - invalid country code:', {
+                                countryCode,
+                                country: item.country,
+                                date: item.date,
+                                value: item.value
+                            });
+                        }
+                        return;
+                    }
+
+                    if (year && !isNaN(year) && value !== null && value !== undefined && !isNaN(value)) {
+                        processedData[countryCode].years.push(year);
+                        processedData[countryCode].values.push(value);
+                    } else if (allData.indexOf(item) < 5) {
+                        console.log('Skipping record - invalid data:', {
+                            countryCode,
+                            year,
+                            value,
+                            date: item.date
+                        });
+                    }
+                });
+                
+                // 디버깅: 처리된 데이터 확인
+                console.log('Processed data summary:', Object.keys(processedData).map(code => ({
+                    code,
+                    name: processedData[code].name_ko,
+                    dataPoints: processedData[code].values.length
+                })));
+
+                // Sort by year
+                Object.keys(processedData).forEach(code => {
+                    const combined = processedData[code].years.map((year, i) => ({
+                        year,
+                        value: processedData[code].values[i]
+                    }));
+                    combined.sort((a, b) => a.year - b.year);
+                    processedData[code].years = combined.map(d => d.year);
+                    processedData[code].values = combined.map(d => d.value);
+                });
+                
+                // 최종 데이터 검증
+                const hasData = Object.values(processedData).some(country => country.values && country.values.length > 0);
+                console.log('Has valid data:', hasData, 'Countries with data:', 
+                    Object.keys(processedData).filter(code => processedData[code].values.length > 0));
+
+                return processedData;
+            } catch (error) {
+                console.error('Error in fetchWorldBankIndicatorData:', error);
+                throw error;
+            }
+        }
+        
+        // ===== IMF API (DataMapper) =====
+        async function fetchIMFIndicatorData(indicatorCode) {
+            try {
+                console.log(`Fetching IMF DataMapper data for indicator: ${indicatorCode}`);
+                const processedData = {};
+                
+                // 모든 국가 초기화
+                ASEAN_CODES.forEach(code => {
+                    processedData[code] = {
+                        name: ASEAN_COUNTRIES[code].name,
+                        name_ko: ASEAN_COUNTRIES[code].name_ko,
+                        color: ASEAN_COUNTRIES[code].color,
+                        years: [],
+                        values: []
+                    };
+                });
+                
+                // IMF 국가 코드 (IMF DataMapper API는 ISO 3자리 코드 사용)
+                // 선택된 국가의 ASEAN 코드를 그대로 사용 (IMF API도 ISO 3자리 코드 사용)
+                const imfCodes = [];
+                const codeMapping = {}; // IMF 코드 -> ASEAN 코드 매핑 (1:1)
+                Array.from(selectedCountries).forEach(aseanCode => {
+                    // IMF API는 ISO 3자리 코드를 사용하므로 ASEAN 코드를 그대로 사용
+                    // 필요시 IMF_COUNTRY_MAP을 통해 변환할 수 있지만, 대부분의 경우 동일
+                    const imfCode = IMF_COUNTRY_MAP[aseanCode] || aseanCode;
+                    imfCodes.push(imfCode);
+                    codeMapping[imfCode] = aseanCode;
+                });
+                
+                if (imfCodes.length === 0) {
+                    throw new Error('선택된 국가에 대한 IMF 코드가 없습니다.');
+                }
+                
+                // 연도 목록을 콤마로 연결
+                const years = [];
+                for (let y = START_YEAR; y <= END_YEAR; y++) {
+                    years.push(String(y));
+                }
+                const periodsParam = years.join(",");
+                
+                // 국가 코드를 URL path에 순서대로 붙임
+                // 예: /NGDP_RPCH/KOR/USA
+                const countryPath = imfCodes.join("/");
+                
+                // 원본 IMF API URL 생성
+                const targetUrl = `${IMF_API_BASE}/${indicatorCode}/${countryPath}?periods=${periodsParam}`;
+                
+                console.log(`Fetching IMF DataMapper data: ${targetUrl}`);
+                
+                // 프록시를 순차 시도하며 fetch
+                const json = await fetchWithFallback(targetUrl, null);
+                
+                // IMF DataMapper 응답 구조:
+                // json.values[indicator][countryCode][year] = 값
+                const valuesRoot = json.values?.[indicatorCode];
+                
+                if (!valuesRoot) {
+                    console.warn(`Unexpected IMF response structure. Expected indicator: ${indicatorCode}`);
+                    console.warn(`Response keys:`, json ? Object.keys(json) : 'null');
+                    if (json && json.values) {
+                        console.warn(`Values keys:`, Object.keys(json.values));
+                    }
+                    console.warn(`Full response:`, json);
+                    throw new Error(`IMF API 응답 구조가 예상과 다릅니다. 지표 코드 "${indicatorCode}"에 대한 데이터를 찾을 수 없습니다.`);
+                }
+                
+                // 각 국가별로 데이터 추출
+                for (const imfCode of imfCodes) {
+                    const aseanCode = codeMapping[imfCode];
+                    if (!aseanCode) {
+                        console.warn(`No mapping found for IMF code: ${imfCode}`);
+                        continue;
+                    }
+                    
+                    const countryData = valuesRoot[imfCode];
+                    if (!countryData) {
+                        // 해당 국가에 데이터가 없을 수 있음 (방어적 처리)
+                        console.warn(`No data found for ${aseanCode} (${imfCode})`);
+                        continue;
+                    }
+                    
+                    // countryData는 {year: value, ...} 형식
+                    for (const [yearStr, val] of Object.entries(countryData)) {
+                        const yearNum = Number(yearStr);
+                        if (Number.isNaN(yearNum)) continue;
+                        
+                        // null, undefined, 빈 문자열, NaN 체크
+                        if (val !== null && val !== undefined && val !== '' && !isNaN(val)) {
+                            processedData[aseanCode].years.push(yearNum);
+                            processedData[aseanCode].values.push(parseFloat(val));
+                        }
+                    }
+                    
+                    if (processedData[aseanCode].values.length === 0) {
+                        console.warn(`No valid data extracted for ${aseanCode} (${imfCode})`);
+                    }
+                }
+                
+                // Sort by year for each country
+                Object.keys(processedData).forEach(code => {
+                    const combined = processedData[code].years.map((year, i) => ({
+                        year,
+                        value: processedData[code].values[i]
+                    }));
+                    combined.sort((a, b) => a.year - b.year);
+                    processedData[code].years = combined.map(d => d.year);
+                    processedData[code].values = combined.map(d => d.value);
+                });
+                
+                // 데이터가 있는 국가가 있는지 확인
+                const hasData = Object.values(processedData).some(country => country.values && country.values.length > 0);
+                const countriesWithData = Object.keys(processedData).filter(code => processedData[code].values.length > 0);
+                
+                console.log('IMF DataMapper data summary:', {
+                    hasData,
+                    countriesWithData: countriesWithData.length,
+                    countries: countriesWithData
+                });
+                
+                if (!hasData) {
+                    console.warn('No IMF DataMapper data found for any country');
+                    let errorMsg = 'IMF DataMapper API에서 데이터를 가져올 수 없습니다.\n\n';
+                    errorMsg += '가능한 원인:\n';
+                    errorMsg += '1. IMF API는 CORS를 지원하지 않아 프록시를 통해야 합니다.\n';
+                    errorMsg += '2. 프록시 서비스가 일시적으로 사용 불가능할 수 있습니다.\n';
+                    errorMsg += '3. 지표 코드가 올바른지 확인해주세요.\n';
+                    errorMsg += '4. 브라우저 콘솔(F12)에서 상세 오류를 확인해주세요.\n\n';
+                    errorMsg += '대안: World Bank 데이터 소스로 전환하여 시도해보세요.';
+                    throw new Error(errorMsg);
+                }
+                
+                return processedData;
+            } catch (error) {
+                console.error('Error fetching IMF indicator data:', error);
+                if (error.message) {
+                    throw error;
+                }
+                throw new Error('IMF 데이터를 불러오는 중 오류가 발생했습니다. IMF API는 제한적일 수 있으며, 다른 지표를 시도해보시거나 World Bank 데이터를 사용해주세요.');
+            }
+        }
+
+        // ===== STATS =====
+        function updateStats() {
+            const indicatorCount = Object.keys(selectedIndicators).length;
+            document.getElementById('statIndicatorCount').textContent = indicatorCount;
+
+            let dataPoints = 0;
+            Object.values(selectedIndicators).forEach(ind => {
+                Object.values(ind.data).forEach(countryData => {
+                    dataPoints += countryData.values.length;
+                });
+            });
+            document.getElementById('statDataPoints').textContent = dataPoints > 0 ? formatNumber(dataPoints) : '-';
+        }
+
+        // ===== VIEW SWITCHING =====
+        function switchView(view) {
+            currentView = view;
+
+            document.querySelectorAll('.view-tab').forEach(tab => {
+                tab.classList.toggle('active', tab.dataset.view === view);
+            });
+
+            // 새로운 독립 차트 시스템에서는 모든 차트를 다시 렌더링
+            if (Object.keys(selectedIndicators).length > 0) {
+                renderAllCharts();
+            }
+        }
+
+        // ===== CONTROLS =====
+        function setDataSource(source) {
+            if (currentDataSource === source) return;
+            
+            currentDataSource = source;
+            document.getElementById('btnWorldBank').classList.toggle('active', source === 'worldbank');
+            document.getElementById('btnIMF').classList.toggle('active', source === 'imf');
+            
+            // 데이터 소스 레이블 업데이트
+            document.getElementById('dataSourceLabel').textContent = 
+                source === 'worldbank' ? 'World Bank WDI' : 'IMF Data';
+            
+            // 검색창 플레이스홀더 업데이트
+            const searchInput = document.getElementById('indicatorSearch');
+            const searchResults = document.getElementById('searchResults');
+            if (source === 'worldbank') {
+                searchInput.placeholder = '지표 검색 (예: GDP, population, education, unemployment, inflation...)';
+            } else {
+                searchInput.placeholder = 'IMF 지표 검색 (예: GDP, inflation, unemployment, government debt...)';
+                // IMF로 전환 시 인기 지표 표시
+                searchInput.value = '';
+                searchIndicators('').then(popular => {
+                    if (popular.length > 0) {
+                        searchResults.innerHTML = '<div style="padding: 10px 20px; font-size: 12px; color: #64748b; border-bottom: 1px solid #e2e8f0;">IMF 인기 지표</div>' +
+                            popular.map(ind => {
+                                const escapedName = ind.value.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+                                return `
+                                    <div class="search-result-item" onclick="addIndicator('${ind.id}', &quot;${escapedName}&quot;)">
+                                        <span class="code">${ind.id}</span>
+                                        <span class="name">${ind.value}</span>
+                                    </div>
+                                `;
+                            }).join('');
+                        searchResults.classList.add('active');
+                    }
+                }).catch(err => {
+                    console.error('Error loading IMF indicators:', err);
+                });
+            }
+            
+            // 선택된 지표 초기화 (소스가 변경되면)
+            if (Object.keys(selectedIndicators).length > 0) {
+                if (confirm('데이터 소스를 변경하면 현재 선택된 지표가 초기화됩니다. 계속하시겠습니까?')) {
+                    selectedIndicators = {};
+                    updateIndicatorPills();
+                    updateStats();
+                    document.getElementById('emptyState').style.display = 'block';
+                    document.getElementById('chartsArea').style.display = 'none';
+                } else {
+                    // 취소하면 이전 소스로 되돌림
+                    currentDataSource = source === 'worldbank' ? 'imf' : 'worldbank';
+                    setDataSource(currentDataSource);
+                }
+            }
+        }
+        
+        function setScale(scale) {
+            currentScale = scale;
+            document.getElementById('btnLinear').classList.toggle('active', scale === 'linear');
+            document.getElementById('btnLog').classList.toggle('active', scale === 'log');
+            if (Object.keys(selectedIndicators).length > 0) renderAllCharts();
+        }
+        
+        function setChartMode(mode) {
+            chartMode = mode;
+            document.getElementById('btnLinesMarkers').classList.toggle('active', mode === 'lines+markers');
+            document.getElementById('btnLines').classList.toggle('active', mode === 'lines');
+            document.getElementById('btnBar').classList.toggle('active', mode === 'bar');
+            document.getElementById('btnTable').classList.toggle('active', mode === 'table');
+            
+            // 'bar'나 'table' 모드를 선택하면 해당 뷰로 자동 전환
+            if (mode === 'bar' && currentView !== 'bar') {
+                switchView('bar');
+            } else if (mode === 'table' && currentView !== 'table') {
+                switchView('table');
+            } else if (mode !== 'bar' && mode !== 'table' && currentView === 'timeseries') {
+                // 시계열 모드로 돌아가면 시계열 뷰에서만 렌더링
+                if (Object.keys(selectedIndicators).length > 0) renderAllCharts();
+            } else {
+                if (Object.keys(selectedIndicators).length > 0) renderAllCharts();
+            }
+        }
+
+        // ===== RENDER CHARTS =====
+        function renderAllCharts() {
+            if (Object.keys(selectedIndicators).length === 0) {
+                console.warn('No indicators selected');
+                return;
+            }
+
+            console.log('Rendering charts...', {
+                indicators: Object.keys(selectedIndicators),
+                selectedCountries: Array.from(selectedCountries),
+                currentView: currentView
+            });
+
+            // chartsArea가 표시되어 있는지 확인
+            const chartsArea = document.getElementById('chartsArea');
+            if (chartsArea && chartsArea.style.display === 'none') {
+                chartsArea.style.display = 'block';
+            }
+
+            // 각 지표마다 독립적인 차트 컨테이너 생성
+            const indicatorsContainer = document.getElementById('indicatorsContainer');
+            if (!indicatorsContainer) {
+                console.error('indicatorsContainer not found');
+                return;
+            }
+
+            // 기존 차트 제거
+            indicatorsContainer.innerHTML = '';
+
+            // 각 지표마다 독립적인 차트 렌더링
+            Object.keys(selectedIndicators).forEach(indicatorCode => {
+                const indicator = selectedIndicators[indicatorCode];
+                renderIndicatorChart(indicatorCode, indicator, indicatorsContainer);
+            });
+
+            console.log('Charts rendered successfully');
+        }
+
+        // 각 지표별 독립적인 차트 렌더링
+        function renderIndicatorChart(indicatorCode, indicator, container) {
+            const chartContainer = document.createElement('div');
+            chartContainer.className = 'indicator-chart-container';
+            chartContainer.id = `indicator-${indicatorCode}`;
+
+            // 현재 뷰에 따라 적절한 차트 렌더링
+            if (currentView === 'timeseries') {
+                chartContainer.innerHTML = `
+                    <div class="chart-wrapper">
+                        <div class="chart-title">
+                            <i class="fas fa-chart-line"></i> 
+                            <span>${indicator.name}</span>
+                        </div>
+                        <div id="timeseriesChart-${indicatorCode}"></div>
+                    </div>
+                `;
+                container.appendChild(chartContainer);
+                renderTimeseriesChartForIndicator(indicatorCode, indicator);
+            } else if (currentView === 'bar') {
+                chartContainer.innerHTML = `
+                    <div class="chart-wrapper">
+                        <div class="chart-title">
+                            <i class="fas fa-chart-bar"></i> 
+                            <span>${indicator.name} - 최근 3년 평균</span>
+                        </div>
+                        <div id="barChart-${indicatorCode}"></div>
+                    </div>
+                `;
+                container.appendChild(chartContainer);
+                renderBarChartForIndicator(indicatorCode, indicator);
+            } else if (currentView === 'heatmap') {
+                chartContainer.innerHTML = `
+                    <div class="chart-wrapper">
+                        <div class="chart-title">
+                            <i class="fas fa-th"></i> 
+                            <span>${indicator.name} - 히트맵</span>
+                        </div>
+                        <div id="heatmapChart-${indicatorCode}"></div>
+                    </div>
+                `;
+                container.appendChild(chartContainer);
+                renderHeatmapChartForIndicator(indicatorCode, indicator);
+            } else if (currentView === 'ranking') {
+                chartContainer.innerHTML = `
+                    <div class="chart-wrapper">
+                        <div class="chart-title">
+                            <i class="fas fa-trophy"></i> 
+                            <span>${indicator.name} - 국가 순위</span>
+                        </div>
+                        <div class="ranking-container" id="rankingContainer-${indicatorCode}"></div>
+                    </div>
+                `;
+                container.appendChild(chartContainer);
+                renderRankingForIndicator(indicatorCode, indicator);
+            } else if (currentView === 'table') {
+                chartContainer.innerHTML = `
+                    <div class="chart-wrapper">
+                        <div class="chart-title">
+                            <i class="fas fa-table"></i> 
+                            <span>${indicator.name} - 데이터 테이블</span>
+                        </div>
+                        <div class="data-table-container" id="dataTableContainer-${indicatorCode}"></div>
+                    </div>
+                `;
+                container.appendChild(chartContainer);
+                renderDataTableForIndicator(indicatorCode, indicator);
+            }
+        }
+
+        // 각 지표별 시계열 차트 렌더링
+        function renderTimeseriesChartForIndicator(indicatorCode, indicator) {
+            // chartMode가 'bar'나 'table'이면 해당 뷰로 전환해야 함
+            // 하지만 시계열 뷰에서는 항상 시계열 차트만 표시
+            const traces = [];
+            const indData = indicator.data;
+
+            // 선택된 국가만 표시
+            Array.from(selectedCountries).forEach(countryCode => {
+                const countryData = indData[countryCode];
+                if (countryData && countryData.values && countryData.values.length > 0) {
+                    traces.push({
+                        x: countryData.years,
+                        y: countryData.values,
+                        mode: chartMode === 'lines' ? 'lines' : 'lines+markers',
+                        name: countryData.name_ko,
+                        line: { color: countryData.color, width: 2 },
+                        marker: { size: 6, color: countryData.color }
+                    });
+                }
+            });
+
+            const layout = {
+                height: 500,
+                margin: { t: 20, r: 30, b: 80, l: 80 },
+                xaxis: { title: '연도', dtick: 5 },
+                yaxis: { title: '', type: currentScale },
+                legend: { orientation: 'h', y: -0.15, x: 0.5, xanchor: 'center' },
+                hovermode: 'x unified'
+            };
+
+            const chartElement = document.getElementById(`timeseriesChart-${indicatorCode}`);
+            if (!chartElement) {
+                console.error(`timeseriesChart-${indicatorCode} element not found`);
+                return;
+            }
+
+            if (traces.length === 0) {
+                Plotly.newPlot(`timeseriesChart-${indicatorCode}`, [{
+                    x: [],
+                    y: [],
+                    mode: 'lines',
+                    type: 'scatter',
+                    name: '데이터 없음'
+                }], {
+                    ...layout,
+                    annotations: [{
+                        text: '선택된 국가에 대한 데이터가 없습니다.',
+                        xref: 'paper',
+                        yref: 'paper',
+                        x: 0.5,
+                        y: 0.5,
+                        showarrow: false,
+                        font: { size: 16, color: '#94a3b8' }
+                    }]
+                }, {responsive: true});
+            } else {
+                Plotly.newPlot(`timeseriesChart-${indicatorCode}`, traces, layout, {responsive: true});
+            }
+        }
+
+        // 각 지표별 막대 차트 렌더링
+        function renderBarChartForIndicator(indicatorCode, indicator) {
+            const indData = indicator.data;
+            const avgData = [];
+
+            // 선택된 국가만 표시
+            Array.from(selectedCountries).forEach(countryCode => {
+                const countryData = indData[countryCode];
+                if (countryData && countryData.values.length > 0) {
+                    const lastValues = countryData.values.slice(-3);
+                    const avg = lastValues.reduce((a, b) => a + b, 0) / lastValues.length;
+                    avgData.push({
+                        country: countryData.name_ko,
+                        value: avg,
+                        color: countryData.color
+                    });
+                }
+            });
+
+            avgData.sort((a, b) => b.value - a.value);
+
+            const trace = {
+                x: avgData.map(d => d.country),
+                y: avgData.map(d => d.value),
+                type: 'bar',
+                marker: { color: avgData.map(d => d.color) },
+                hovertemplate: '<b>%{x}</b><br>3년 평균: %{y:,.2f}<extra></extra>'
+            };
+
+            const layout = {
+                height: 450,
+                margin: { t: 20, r: 30, b: 100, l: 80 },
+                xaxis: { tickangle: -45 },
+                yaxis: { title: '3년 평균값', type: currentScale }
+            };
+
+            const chartElement = document.getElementById(`barChart-${indicatorCode}`);
+            if (!chartElement) {
+                console.error(`barChart-${indicatorCode} element not found`);
+                return;
+            }
+
+            if (avgData.length === 0) {
+                Plotly.newPlot(`barChart-${indicatorCode}`, [{
+                    x: [],
+                    y: [],
+                    type: 'bar'
+                }], {
+                    ...layout,
+                    annotations: [{
+                        text: '선택된 국가에 대한 데이터가 없습니다.',
+                        xref: 'paper',
+                        yref: 'paper',
+                        x: 0.5,
+                        y: 0.5,
+                        showarrow: false,
+                        font: { size: 16, color: '#94a3b8' }
+                    }]
+                }, {responsive: true});
+            } else {
+                Plotly.newPlot(`barChart-${indicatorCode}`, [trace], layout, {responsive: true});
+            }
+        }
+
+        // 각 지표별 히트맵 차트 렌더링
+        function renderHeatmapChartForIndicator(indicatorCode, indicator) {
+            const indData = indicator.data;
+
+            let allYears = new Set();
+            Array.from(selectedCountries).forEach(code => {
+                const countryData = indData[code];
+                if (countryData) countryData.years.forEach(y => allYears.add(y));
+            });
+            allYears = Array.from(allYears).sort();
+
+            const countries = [];
+            const zValues = [];
+
+            Array.from(selectedCountries).forEach(code => {
+                const countryData = indData[code];
+                if (countryData) {
+                    countries.push(countryData.name_ko);
+                    const row = allYears.map(year => {
+                        const idx = countryData.years.indexOf(year);
+                        return idx >= 0 ? countryData.values[idx] : null;
+                    });
+                    zValues.push(row);
+                }
+            });
+
+            const trace = {
+                z: zValues,
+                x: allYears.map(String),
+                y: countries,
+                type: 'heatmap',
+                colorscale: 'Viridis',
+                hoverongaps: false,
+                hovertemplate: '<b>%{y}</b><br>%{x}년: %{z:,.2f}<extra></extra>'
+            };
+
+            const layout = {
+                height: 400,
+                margin: { t: 20, r: 120, b: 60, l: 100 },
+                xaxis: { title: '연도', dtick: 5 }
+            };
+
+            const chartElement = document.getElementById(`heatmapChart-${indicatorCode}`);
+            if (!chartElement) {
+                console.error(`heatmapChart-${indicatorCode} element not found`);
+                return;
+            }
+
+            if (countries.length === 0 || zValues.length === 0 || zValues[0].every(v => v === null)) {
+                Plotly.newPlot(`heatmapChart-${indicatorCode}`, [{
+                    z: [[]],
+                    x: [],
+                    y: [],
+                    type: 'heatmap',
+                    colorscale: 'Viridis'
+                }], {
+                    ...layout,
+                    annotations: [{
+                        text: '선택된 국가에 대한 데이터가 없습니다.',
+                        xref: 'paper',
+                        yref: 'paper',
+                        x: 0.5,
+                        y: 0.5,
+                        showarrow: false,
+                        font: { size: 16, color: '#94a3b8' }
+                    }]
+                }, {responsive: true});
+            } else {
+                Plotly.newPlot(`heatmapChart-${indicatorCode}`, [trace], layout, {responsive: true});
+            }
+        }
+
+        // 각 지표별 랭킹 렌더링
+        function renderRankingForIndicator(indicatorCode, indicator) {
+            const indData = indicator.data;
+            const rankings = [];
+
+            Array.from(selectedCountries).forEach(code => {
+                const countryData = indData[code];
+                if (countryData && countryData.values.length > 0) {
+                    const lastValues = countryData.values.slice(-3);
+                    const avg = lastValues.reduce((a, b) => a + b, 0) / lastValues.length;
+                    rankings.push({
+                        name: countryData.name,
+                        name_ko: countryData.name_ko,
+                        value: avg,
+                        color: countryData.color
+                    });
+                }
+            });
+
+            rankings.sort((a, b) => b.value - a.value);
+            const maxValue = rankings[0]?.value || 1;
+
+            const container = document.getElementById(`rankingContainer-${indicatorCode}`);
+            if (!container) {
+                console.error(`rankingContainer-${indicatorCode} element not found`);
+                return;
+            }
+
+            container.innerHTML = rankings.map((item, idx) => {
+                let rankClass = 'normal';
+                if (idx === 0) rankClass = 'gold';
+                else if (idx === 1) rankClass = 'silver';
+                else if (idx === 2) rankClass = 'bronze';
+
+                const barWidth = (item.value / maxValue) * 100;
+
+                return `
+                    <div class="ranking-item">
+                        <div class="ranking-number ${rankClass}">${idx + 1}</div>
+                        <div class="ranking-country">
+                            ${item.name}
+                            <span class="ranking-country-ko">${item.name_ko}</span>
+                        </div>
+                        <div class="ranking-value">${formatNumber(item.value)}</div>
+                        <div class="ranking-bar">
+                            <div class="ranking-bar-fill" style="width: ${barWidth}%; background: linear-gradient(90deg, ${item.color}, ${item.color}88)"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 각 지표별 데이터 테이블 렌더링
+        function renderDataTableForIndicator(indicatorCode, indicator) {
+            const indData = indicator.data;
+
+            let allYears = new Set();
+            Array.from(selectedCountries).forEach(code => {
+                const countryData = indData[code];
+                if (countryData) countryData.years.forEach(y => allYears.add(y));
+            });
+            allYears = Array.from(allYears).sort();
+
+            let html = '<table class="data-table"><thead><tr><th>국가</th>';
+            allYears.forEach(year => { html += `<th>${year}</th>`; });
+            html += '</tr></thead><tbody>';
+
+            Array.from(selectedCountries).forEach(code => {
+                const countryData = indData[code];
+                if (countryData) {
+                    html += `<tr><td><strong>${countryData.name_ko}</strong><br><small style="color:#94a3b8">${countryData.name}</small></td>`;
+                    allYears.forEach(year => {
+                        const idx = countryData.years.indexOf(year);
+                        const value = idx >= 0 ? formatNumber(countryData.values[idx]) : '-';
+                        html += `<td>${value}</td>`;
+                    });
+                    html += '</tr>';
+                }
+            });
+
+            html += '</tbody></table>';
+
+            const container = document.getElementById(`dataTableContainer-${indicatorCode}`);
+            if (!container) {
+                console.error(`dataTableContainer-${indicatorCode} element not found`);
+                return;
+            }
+            container.innerHTML = html;
+        }
+
+        function renderTimeseriesChart() {
+            const traces = [];
+            const indicatorCodes = Object.keys(selectedIndicators);
+            
+            console.log('Rendering timeseries chart', {
+                indicatorCodes,
+                selectedCountries: Array.from(selectedCountries),
+                chartMode: chartMode
+            });
+
+            // 데이터 표 모드
+            if (chartMode === 'table') {
+                const indCode = indicatorCodes[0];
+                const indData = selectedIndicators[indCode];
+
+                // Update title
+                document.getElementById('timeseriesTitle').textContent = indData.name;
+
+                let allYears = new Set();
+                // 선택된 국가만 사용
+                Array.from(selectedCountries).forEach(code => {
+                    const countryData = indData.data[code];
+                    if (countryData) countryData.years.forEach(y => allYears.add(y));
+                });
+                allYears = Array.from(allYears).sort();
+
+                let html = '<table class="data-table"><thead><tr><th>국가</th>';
+                allYears.forEach(year => { html += `<th>${year}</th>`; });
+                html += '</tr></thead><tbody>';
+
+                // 선택된 국가만 표시
+                Array.from(selectedCountries).forEach(code => {
+                    const countryData = indData.data[code];
+                    if (countryData) {
+                        html += `<tr><td><strong>${countryData.name_ko}</strong><br><small style="color:#94a3b8">${countryData.name}</small></td>`;
+                        allYears.forEach(year => {
+                            const idx = countryData.years.indexOf(year);
+                            const value = idx >= 0 ? formatNumber(countryData.values[idx]) : '-';
+                            html += `<td>${value}</td>`;
+                        });
+                        html += '</tr>';
+                    }
+                });
+
+                html += '</tbody></table>';
+                
+                const chartElement = document.getElementById('timeseriesChart');
+                if (!chartElement) {
+                    console.error('timeseriesChart element not found');
+                    return;
+                }
+                
+                // 차트 컨테이너에 테이블 표시
+                chartElement.innerHTML = html;
+                return;
+            }
+
+            // 최근 3년 평균 막대그래프 모드
+            if (chartMode === 'bar') {
+                indicatorCodes.forEach(indCode => {
+                    const indData = selectedIndicators[indCode];
+                    const avgData = [];
+
+                    // 선택된 국가만 표시
+                    Array.from(selectedCountries).forEach(countryCode => {
+                        const countryData = indData.data[countryCode];
+                        if (countryData && countryData.values && countryData.values.length > 0) {
+                            const lastValues = countryData.values.slice(-3);
+                            const avg = lastValues.reduce((a, b) => a + b, 0) / lastValues.length;
+                            avgData.push({
+                                country: countryData.name_ko,
+                                value: avg,
+                                color: countryData.color
+                            });
+                        }
+                    });
+
+                    avgData.sort((a, b) => b.value - a.value);
+
+                    traces.push({
+                        x: avgData.map(d => d.country),
+                        y: avgData.map(d => d.value),
+                        type: 'bar',
+                        name: indicatorCodes.length > 1 ? indCode : '',
+                        marker: { color: avgData.map(d => d.color) },
+                        hovertemplate: '<b>%{x}</b><br>최근 3년 평균: %{y:,.2f}<extra></extra>'
+                    });
+                });
+
+                const layout = {
+                    height: 500,
+                    margin: { t: 20, r: 30, b: 100, l: 80 },
+                    xaxis: { 
+                        title: '국가',
+                        tickangle: -45
+                    },
+                    yaxis: { 
+                        title: indicatorCodes.length === 1 ? '최근 3년 평균값' : 'Value',
+                        type: currentScale
+                    },
+                    barmode: indicatorCodes.length > 1 ? 'group' : 'relative',
+                    showlegend: indicatorCodes.length > 1,
+                    legend: { orientation: 'h', y: -0.15, x: 0.5, xanchor: 'center' }
+                };
+
+                // Update title
+                if (indicatorCodes.length === 1) {
+                    document.getElementById('timeseriesTitle').textContent = 
+                        selectedIndicators[indicatorCodes[0]].name + ' (최근 3년 평균)';
+                } else {
+                    document.getElementById('timeseriesTitle').textContent = '국가별 최근 3년 평균값 비교';
+                }
+
+                const chartElement = document.getElementById('timeseriesChart');
+                if (!chartElement) {
+                    console.error('timeseriesChart element not found');
+                    return;
+                }
+
+                if (traces.length === 0 || traces[0].x.length === 0) {
+                    console.warn('No data for bar chart');
+                    Plotly.newPlot('timeseriesChart', [{
+                        x: [],
+                        y: [],
+                        type: 'bar'
+                    }], {
+                        ...layout,
+                        annotations: [{
+                            text: '선택된 국가에 대한 데이터가 없습니다.',
+                            xref: 'paper',
+                            yref: 'paper',
+                            x: 0.5,
+                            y: 0.5,
+                            showarrow: false,
+                            font: { size: 16, color: '#94a3b8' }
+                        }]
+                    }, {responsive: true});
+                } else {
+                    console.log('Plotting bar chart with', traces.length, 'traces');
+                    Plotly.newPlot('timeseriesChart', traces, layout, {responsive: true});
+                }
+                return;
+            }
+
+            // 일반 시계열 차트 모드
+            indicatorCodes.forEach((indCode, indIdx) => {
+                const indData = selectedIndicators[indCode];
+
+                // 선택된 국가만 표시
+                Array.from(selectedCountries).forEach(countryCode => {
+                    const countryData = indData.data[countryCode];
+                    if (countryData && countryData.values && countryData.values.length > 0) {
+                        traces.push({
+                            x: countryData.years,
+                            y: countryData.values,
+                            mode: chartMode === 'lines' ? 'lines' : 'lines+markers',
+                            name: indicatorCodes.length > 1 
+                                ? `${countryData.name_ko} (${indCode.substring(0, 12)})` 
+                                : countryData.name_ko,
+                            line: { color: countryData.color, width: 2 },
+                            marker: { size: 6, color: countryData.color },
+                            legendgroup: countryCode,
+                            showlegend: indIdx === 0
+                        });
+                    }
+                });
+            });
+            
+            console.log('Timeseries traces:', traces.length, traces);
+
+            // Update title
+            if (indicatorCodes.length === 1) {
+                document.getElementById('timeseriesTitle').textContent = selectedIndicators[indicatorCodes[0]].name;
+            } else {
+                document.getElementById('timeseriesTitle').textContent = '국가별 시계열 추이';
+            }
+
+            const layout = {
+                height: 500,
+                margin: { t: 20, r: 30, b: 80, l: 80 },
+                xaxis: { title: '연도', dtick: 5 },
+                yaxis: { 
+                    title: indicatorCodes.length === 1 ? '' : 'Value',
+                    type: currentScale
+                },
+                legend: { orientation: 'h', y: -0.15, x: 0.5, xanchor: 'center' },
+                hovermode: 'x unified'
+            };
+
+            // 차트 컨테이너 확인
+            const chartElement = document.getElementById('timeseriesChart');
+            if (!chartElement) {
+                console.error('timeseriesChart element not found');
+                return;
+            }
+            
+            // 데이터가 없으면 빈 차트 표시
+            if (traces.length === 0) {
+                console.warn('No traces to plot');
+                Plotly.newPlot('timeseriesChart', [{
+                    x: [],
+                    y: [],
+                    mode: 'lines',
+                    type: 'scatter',
+                    name: '데이터 없음'
+                }], {
+                    ...layout,
+                    annotations: [{
+                        text: '선택된 국가에 대한 데이터가 없습니다.',
+                        xref: 'paper',
+                        yref: 'paper',
+                        x: 0.5,
+                        y: 0.5,
+                        showarrow: false,
+                        font: { size: 16, color: '#94a3b8' }
+                    }]
+                }, {responsive: true});
+            } else {
+                console.log('Plotting timeseries chart with', traces.length, 'traces');
+                Plotly.newPlot('timeseriesChart', traces, layout, {responsive: true});
+            }
+        }
+
+        function renderBarChart() {
+            const indicatorCodes = Object.keys(selectedIndicators);
+            const traces = [];
+
+            indicatorCodes.forEach(indCode => {
+                const indData = selectedIndicators[indCode];
+                const avgData = [];
+
+                // 선택된 국가만 표시
+                Array.from(selectedCountries).forEach(countryCode => {
+                    const countryData = indData.data[countryCode];
+                    if (countryData && countryData.values.length > 0) {
+                        const lastValues = countryData.values.slice(-3);
+                        const avg = lastValues.reduce((a, b) => a + b, 0) / lastValues.length;
+                        avgData.push({
+                            country: countryData.name_ko,
+                            value: avg,
+                            color: countryData.color
+                        });
+                    }
+                });
+
+                avgData.sort((a, b) => b.value - a.value);
+
+                traces.push({
+                    x: avgData.map(d => d.country),
+                    y: avgData.map(d => d.value),
+                    type: 'bar',
+                    name: indicatorCodes.length > 1 ? indCode : '',
+                    marker: { color: avgData.map(d => d.color) },
+                    hovertemplate: '<b>%{x}</b><br>3년 평균: %{y:,.2f}<extra></extra>'
+                });
+            });
+
+            if (indicatorCodes.length === 1) {
+                document.getElementById('barTitle').textContent = selectedIndicators[indicatorCodes[0]].name + ' (최근 3년 평균)';
+            }
+
+            const layout = {
+                height: 450,
+                margin: { t: 20, r: 30, b: 100, l: 80 },
+                xaxis: { tickangle: -45 },
+                yaxis: { title: '3년 평균값', type: currentScale },
+                barmode: indicatorCodes.length > 1 ? 'group' : 'relative',
+                showlegend: indicatorCodes.length > 1
+            };
+
+            // 데이터가 없으면 빈 차트 표시
+            if (traces.length === 0 || traces[0].x.length === 0) {
+                Plotly.newPlot('barChart', [{
+                    x: [],
+                    y: [],
+                    type: 'bar'
+                }], {
+                    ...layout,
+                    annotations: [{
+                        text: '선택된 국가에 대한 데이터가 없습니다.',
+                        xref: 'paper',
+                        yref: 'paper',
+                        x: 0.5,
+                        y: 0.5,
+                        showarrow: false,
+                        font: { size: 16, color: '#94a3b8' }
+                    }]
+                }, {responsive: true});
+            } else {
+                Plotly.newPlot('barChart', traces, layout, {responsive: true});
+            }
+        }
+
+        function renderHeatmapChart() {
+            const indicatorCodes = Object.keys(selectedIndicators);
+            if (indicatorCodes.length === 0) return;
+
+            const indCode = indicatorCodes[0];
+            const indData = selectedIndicators[indCode];
+
+            let allYears = new Set();
+            // 선택된 국가만 사용
+            Array.from(selectedCountries).forEach(code => {
+                const countryData = indData.data[code];
+                if (countryData) countryData.years.forEach(y => allYears.add(y));
+            });
+            allYears = Array.from(allYears).sort();
+
+            const countries = [];
+            const zValues = [];
+
+            // 선택된 국가만 표시
+            Array.from(selectedCountries).forEach(code => {
+                const countryData = indData.data[code];
+                if (countryData) {
+                    countries.push(countryData.name_ko);
+                    const row = allYears.map(year => {
+                        const idx = countryData.years.indexOf(year);
+                        return idx >= 0 ? countryData.values[idx] : null;
+                    });
+                    zValues.push(row);
+                }
+            });
+
+            document.getElementById('heatmapTitle').textContent = indData.name;
+
+            const trace = {
+                z: zValues,
+                x: allYears.map(String),
+                y: countries,
+                type: 'heatmap',
+                colorscale: 'Viridis',
+                hoverongaps: false,
+                hovertemplate: '<b>%{y}</b><br>%{x}년: %{z:,.2f}<extra></extra>'
+            };
+
+            const layout = {
+                height: 400,
+                margin: { t: 20, r: 120, b: 60, l: 100 },
+                xaxis: { title: '연도', dtick: 5 }
+            };
+
+            // 데이터가 없으면 빈 차트 표시
+            if (countries.length === 0 || zValues.length === 0 || zValues[0].every(v => v === null)) {
+                Plotly.newPlot('heatmapChart', [{
+                    z: [[]],
+                    x: [],
+                    y: [],
+                    type: 'heatmap',
+                    colorscale: 'Viridis'
+                }], {
+                    ...layout,
+                    annotations: [{
+                        text: '선택된 국가에 대한 데이터가 없습니다.',
+                        xref: 'paper',
+                        yref: 'paper',
+                        x: 0.5,
+                        y: 0.5,
+                        showarrow: false,
+                        font: { size: 16, color: '#94a3b8' }
+                    }]
+                }, {responsive: true});
+            } else {
+                Plotly.newPlot('heatmapChart', [trace], layout, {responsive: true});
+            }
+        }
+
+        function renderRanking() {
+            const indicatorCodes = Object.keys(selectedIndicators);
+            if (indicatorCodes.length === 0) return;
+
+            const indCode = indicatorCodes[0];
+            const indData = selectedIndicators[indCode];
+
+            document.getElementById('rankingTitle').textContent = indData.name + ' 순위';
+
+            const rankings = [];
+
+            // 선택된 국가만 표시
+            Array.from(selectedCountries).forEach(code => {
+                const countryData = indData.data[code];
+                if (countryData && countryData.values.length > 0) {
+                    const lastValues = countryData.values.slice(-3);
+                    const avg = lastValues.reduce((a, b) => a + b, 0) / lastValues.length;
+                    rankings.push({
+                        name: countryData.name,
+                        name_ko: countryData.name_ko,
+                        value: avg,
+                        color: countryData.color
+                    });
+                }
+            });
+
+            rankings.sort((a, b) => b.value - a.value);
+            const maxValue = rankings[0]?.value || 1;
+
+            const container = document.getElementById('rankingContainer');
+            container.innerHTML = rankings.map((item, idx) => {
+                let rankClass = 'normal';
+                if (idx === 0) rankClass = 'gold';
+                else if (idx === 1) rankClass = 'silver';
+                else if (idx === 2) rankClass = 'bronze';
+
+                const barWidth = (item.value / maxValue) * 100;
+
+                return `
+                    <div class="ranking-item">
+                        <div class="ranking-number ${rankClass}">${idx + 1}</div>
+                        <div class="ranking-country">
+                            ${item.name}
+                            <span class="ranking-country-ko">${item.name_ko}</span>
+                        </div>
+                        <div class="ranking-value">${formatNumber(item.value)}</div>
+                        <div class="ranking-bar">
+                            <div class="ranking-bar-fill" style="width: ${barWidth}%; background: linear-gradient(90deg, ${item.color}, ${item.color}88)"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderDataTable() {
+            const indicatorCodes = Object.keys(selectedIndicators);
+            if (indicatorCodes.length === 0) return;
+
+            const indCode = indicatorCodes[0];
+            const indData = selectedIndicators[indCode];
+
+            document.getElementById('tableTitle').textContent = indData.name;
+
+            let allYears = new Set();
+            // 선택된 국가만 사용
+            Array.from(selectedCountries).forEach(code => {
+                const countryData = indData.data[code];
+                if (countryData) countryData.years.forEach(y => allYears.add(y));
+            });
+            allYears = Array.from(allYears).sort();
+
+            let html = '<table class="data-table"><thead><tr><th>국가</th>';
+            allYears.forEach(year => { html += `<th>${year}</th>`; });
+            html += '</tr></thead><tbody>';
+
+            // 선택된 국가만 표시
+            Array.from(selectedCountries).forEach(code => {
+                const countryData = indData.data[code];
+                if (countryData) {
+                    html += `<tr><td><strong>${countryData.name_ko}</strong><br><small style="color:#94a3b8">${countryData.name}</small></td>`;
+                    allYears.forEach(year => {
+                        const idx = countryData.years.indexOf(year);
+                        const value = idx >= 0 ? formatNumber(countryData.values[idx]) : '-';
+                        html += `<td>${value}</td>`;
+                    });
+                    html += '</tr>';
+                }
+            });
+
+            html += '</tbody></table>';
+            document.getElementById('dataTableContainer').innerHTML = html;
+        }
+
+        // ===== DOWNLOAD =====
+        function downloadCSV() {
+            if (Object.keys(selectedIndicators).length === 0) {
+                alert('다운로드할 데이터가 없습니다.');
+                return;
+            }
+
+            let csv = 'Country,Country_KO,ISO3,Indicator_Code,Indicator_Name,Year,Value\n';
+
+            Object.entries(selectedIndicators).forEach(([indCode, indData]) => {
+                // 선택된 국가만 다운로드
+                Array.from(selectedCountries).forEach(countryCode => {
+                    const countryData = indData.data[countryCode];
+                    if (countryData) {
+                        countryData.years.forEach((year, idx) => {
+                            csv += `"${countryData.name}","${countryData.name_ko}","${countryCode}","${indCode}","${indData.name}",${year},${countryData.values[idx]}\n`;
+                        });
+                    }
+                });
+            });
+
+            downloadFile(csv, 'asean_worldbank_data.csv', 'text/csv;charset=utf-8');
+        }
+
+        function downloadJSON() {
+            if (Object.keys(selectedIndicators).length === 0) {
+                alert('다운로드할 데이터가 없습니다.');
+                return;
+            }
+            downloadFile(JSON.stringify(selectedIndicators, null, 2), 'asean_worldbank_data.json', 'application/json');
+        }
+
+        function downloadPNG() {
+            if (Object.keys(selectedIndicators).length === 0) {
+                alert('다운로드할 차트가 없습니다.');
+                return;
+            }
+            Plotly.downloadImage('timeseriesChart', {
+                format: 'png',
+                width: 1400,
+                height: 700,
+                filename: 'asean_chart'
+            });
+        }
+
+        function downloadFile(content, filename, type) {
+            const BOM = '\uFEFF';
+            const blob = new Blob([BOM + content], { type });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // ===== UTILITY =====
+        function formatNumber(num) {
+            if (num === null || num === undefined || isNaN(num)) return '-';
+            const absNum = Math.abs(num);
+            if (absNum >= 1e12) return (num / 1e12).toFixed(2) + 'T';
+            if (absNum >= 1e9) return (num / 1e9).toFixed(2) + 'B';
+            if (absNum >= 1e6) return (num / 1e6).toFixed(2) + 'M';
+            if (absNum >= 1e3) return (num / 1e3).toFixed(2) + 'K';
+            if (absNum < 1 && absNum > 0) return num.toFixed(4);
+            return num.toFixed(2);
+        }
+
+        function showLoading(text) {
+            document.getElementById('loadingText').textContent = text || '데이터를 불러오는 중...';
+            document.getElementById('loadingOverlay').classList.add('active');
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingOverlay').classList.remove('active');
+        }
+    </script>
+</body>
+</html>

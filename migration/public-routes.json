@@ -1,0 +1,247 @@
+{
+  "routes": {
+    " _.html": [
+      "/research-projects/covid-19-data/일상-회복-현황판"
+    ],
+    "ARIC in Research.html": [
+      "/notice/aric-in-research"
+    ],
+    "ASEAN  Korea in Figures.html": [
+      "/research-projects/asean-korea-in-figures"
+    ],
+    "Annoncement.html": [
+      "/notice/annoncement"
+    ],
+    "Asean WB  IMF Dashboard.html": [
+      "/research-projects/asean-wb-imf-dashboard"
+    ],
+    "Asias COVID-19 Vaccination.html": [
+      "/research-projects/covid-19-data/asias-covid-19-vaccination"
+    ],
+    "COVID-19  Data.html": [
+      "/research-projects/covid-19-data"
+    ],
+    "COVID-19 Data.html": [
+      "/data-service/covid-19-data"
+    ],
+    "COVID-19 Report Series.html": [
+      "/research-projects/covid-19-data/covid-19-report-series"
+    ],
+    "COVID-19 and Mobility.html": [
+      "/research-projects/covid-19-data/covid-19-and-mobility"
+    ],
+    "COVID-19 in Korea.html": [
+      "/research-projects/covid-19-data/covid-19-in-korea"
+    ],
+    "Cambodia.html": [
+      "/research-projects/factsheet/overview-factsheet/cambodia"
+    ],
+    "Country Factsheet.html": [
+      "/research-projects/factsheet/country-factsheet"
+    ],
+    "Country Report.html": [
+      "/research-projects/country-report"
+    ],
+    "Data Comparison.html": [
+      "/research-projects/data-literacy/data-comparison"
+    ],
+    "Data Literacy.html": [
+      "/research-projects/data-literacy"
+    ],
+    "Data Service.html": [
+      "/data-service"
+    ],
+    "DiverseAsia.html": [
+      "/research-projects/diverse-asia"
+    ],
+    "Economic Impact in Korea.html": [
+      "/research-projects/covid-19-data/economic-impact-in-korea"
+    ],
+    "Economy of Asia.html": [
+      "/research-projects/diverse-asia/economy-of-asia"
+    ],
+    "Events.html": [
+      "/notice/events"
+    ],
+    "Factsheet.html": [
+      "/research-projects/factsheet"
+    ],
+    "Government Sector.html": [
+      "/research-projects/factsheet/government-sector"
+    ],
+    "Healthcare Factsheet.html": [
+      "/research-projects/factsheet/healthcare-factsheet"
+    ],
+    "Home.html": [
+      "/",
+      "/home"
+    ],
+    "Home_backup.html": [
+      "/home_backup"
+    ],
+    "Indonesia.html": [
+      "/research-projects/factsheet/overview-factsheet/indonesia"
+    ],
+    "Israel  Iran War.html": [
+      "/research-projects/israel-iran-war"
+    ],
+    "Laos.html": [
+      "/research-projects/factsheet/overview-factsheet/laos"
+    ],
+    "Malaysia.html": [
+      "/research-projects/factsheet/overview-factsheet/malaysia"
+    ],
+    "Migration.html": [
+      "/research-projects/factsheet/migration"
+    ],
+    "Myanmar.html": [
+      "/research-projects/factsheet/overview-factsheet/myanmar"
+    ],
+    "Notice.html": [
+      "/notice"
+    ],
+    "Overview Factsheet.html": [
+      "/research-projects/factsheet/overview-factsheet"
+    ],
+    "Overview.html": [
+      "/research-projects/country-report/overview"
+    ],
+    "PCA of WGI.html": [
+      "/data-service/socio-economic-data/socioeconomic-index/pca-of-wgi"
+    ],
+    "Philippines.html": [
+      "/research-projects/factsheet/overview-factsheet/philippines"
+    ],
+    "Politics of Asia.html": [
+      "/research-projects/diverse-asia/politics-of-asia"
+    ],
+    "Population.html": [
+      "/research-projects/diverse-asia/population"
+    ],
+    "Public Hospital Matters.html": [
+      "/research-projects/covid-19-data/public-hospital-matters"
+    ],
+    "QDEB Dashboard.html": [
+      "/research-projects/qdeb-dashboard"
+    ],
+    "Regional Statistics Bureau.html": [
+      "/data-service/socio-economic-data/regional-statistics-bureau"
+    ],
+    "Research  Projects.html": [
+      "/research-projects"
+    ],
+    "SDGs Progress 2021.html": [
+      "/research-projects/sdgs-progress-2021"
+    ],
+    "SDGs_Azerbaijan.html": [
+      "/research-projects/sdgs-progress-2021/sdgs_azerbaijan"
+    ],
+    "SDGs_Cambodia.html": [
+      "/research-projects/sdgs-progress-2021/sdgs_cambodia"
+    ],
+    "SDGs_China.html": [
+      "/research-projects/sdgs-progress-2021/sdgs_china"
+    ],
+    "SDGs_Egypt.html": [
+      "/research-projects/sdgs-progress-2021/sdgs_egypt"
+    ],
+    "SDGs_Ghana.html": [
+      "/research-projects/sdgs-progress-2021/sdgs_ghana"
+    ],
+    "SDGs_Indonesia.html": [
+      "/research-projects/sdgs-progress-2021/sdgs_indonesia"
+    ],
+    "SDGs_Laos.html": [
+      "/research-projects/sdgs-progress-2021/sdgs_laos"
+    ],
+    "SDGs_Mongolia.html": [
+      "/research-projects/sdgs-progress-2021/sdgs_mongolia"
+    ],
+    "SDGs_Nepal.html": [
+      "/research-projects/sdgs-progress-2021/sdgs_nepal"
+    ],
+    "SDGs_Pakistan.html": [
+      "/research-projects/sdgs-progress-2021/sdgs_pakistan"
+    ],
+    "SDGs_Philippines.html": [
+      "/research-projects/sdgs-progress-2021/sdgs_philippines"
+    ],
+    "SDGs_Sample.html": [
+      "/research-projects/sdgs-progress-2021/sdgs_sample"
+    ],
+    "SDGs_Sri Lanka.html": [
+      "/research-projects/sdgs-progress-2021/sdgs_sri-lanka"
+    ],
+    "SDGs_Ukraine.html": [
+      "/research-projects/sdgs-progress-2021/sdgs_ukraine"
+    ],
+    "SDGs_Vietnam.html": [
+      "/research-projects/sdgs-progress-2021/sdgs_vietnam"
+    ],
+    "Socio-economic Data.html": [
+      "/data-service/socio-economic-data"
+    ],
+    "Socioeconomic Index.html": [
+      "/data-service/socio-economic-data/socioeconomic-index"
+    ],
+    "Thailand.html": [
+      "/research-projects/factsheet/overview-factsheet/thailand"
+    ],
+    "Trade.html": [
+      "/research-projects/factsheet/trade"
+    ],
+    "UN SDGs.html": [
+      "/data-service/socio-economic-data/un-sdgs"
+    ],
+    "Untitled page.html": [
+      "/untitled-page"
+    ],
+    "Vietnam.html": [
+      "/research-projects/factsheet/overview-factsheet/vietnam"
+    ],
+    "What we do.html": [
+      "/home/what-we-do"
+    ],
+    "Which GDP should we use.html": [
+      "/research-projects/data-literacy/data-comparison/which-gdp-should-we-use"
+    ],
+    "Who we are.html": [
+      "/home/who-we-are"
+    ],
+    "World Bank Indicator.html": [
+      "/data-service/socio-economic-data/world-bank-indicator"
+    ],
+    "government_Indonesia.html": [
+      "/research-projects/factsheet/government-sector/government_indonesia"
+    ],
+    "health_Indonesia.html": [
+      "/research-projects/factsheet/healthcare-factsheet/health_indonesia"
+    ],
+    "health_Laos.html": [
+      "/research-projects/factsheet/healthcare-factsheet/health_laos"
+    ],
+    "health_Malaysia.html": [
+      "/research-projects/factsheet/healthcare-factsheet/health_malaysia"
+    ],
+    "health_Myanmar.html": [
+      "/research-projects/factsheet/healthcare-factsheet/health_myanmar"
+    ],
+    "health_Philippines.html": [
+      "/research-projects/factsheet/healthcare-factsheet/health_philippines"
+    ],
+    "health_Thailand.html": [
+      "/research-projects/factsheet/healthcare-factsheet/health_thailand"
+    ],
+    "health_Vietnam.html": [
+      "/research-projects/factsheet/healthcare-factsheet/health_vietnam"
+    ],
+    "health_cambodia.html": [
+      "/research-projects/factsheet/healthcare-factsheet/health_cambodia"
+    ],
+    "sample page.html": [
+      "/research-projects/factsheet/sample-page"
+    ]
+  },
+  "unmatched_public": {},
+  "probed_paths": 460
+}
