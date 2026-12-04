@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1] / 'public'
 GLOSSARY = Path(__file__).with_name('ko.tsv')
 LEGACY_KOREAN = 'https://sites.google.com/view/snuarickor/home'
 ARIC_URL = 'https://aric-static.vercel.app/'
+HOME_SHARE_IMAGE = ARIC_URL + 'assets/home/aric-share-card-v2.jpg'
 
 
 def home_share_metadata(lang):
@@ -37,12 +38,17 @@ def home_share_metadata(lang):
         ('property', 'og:description', description),
         ('property', 'og:url', url),
         ('property', 'og:locale', locale),
-        ('property', 'og:image', ARIC_URL + 'assets/home/aric-share-card-v1.png'),
-        ('property', 'og:image:type', 'image/png'),
+        ('property', 'og:image', HOME_SHARE_IMAGE),
+        ('property', 'og:image:secure_url', HOME_SHARE_IMAGE),
+        ('property', 'og:image:type', 'image/jpeg'),
         ('property', 'og:image:width', '1200'),
         ('property', 'og:image:height', '630'),
         ('property', 'og:image:alt', image_alt),
         ('name', 'twitter:card', 'summary_large_image'),
+        ('name', 'twitter:title', title),
+        ('name', 'twitter:description', description),
+        ('name', 'twitter:image', HOME_SHARE_IMAGE),
+        ('name', 'twitter:image:alt', image_alt),
     ]
 
 

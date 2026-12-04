@@ -78,7 +78,7 @@ def sources_for(route):
     return ()
 
 
-def markup(folder, is_korean, metrics, country, sources, asean_only):
+def markup(folder, is_korean, metrics, country, sources, asean_only, show_map):
     def local(path):
         relative = quote(posixpath.relpath(path, folder), safe='/')
         return relative + ('/' if path.endswith('/') else '')
@@ -109,9 +109,10 @@ def markup(folder, is_korean, metrics, country, sources, asean_only):
             if not asean_only and not country else ''
         )
         result = '<div class="factsheet-result" aria-live="polite"></div>'
-        if not asean_only:
+        if show_map:
+            map_region = ' data-map-region="southeast"' if asean_only else ''
             result = f'''
-<div class="factsheet-map" data-factsheet-map hidden>
+<div class="factsheet-map" data-factsheet-map{map_region} hidden>
 <p class="factsheet-map-caption" data-map-caption></p>
 <div class="factsheet-map-stage">
 <canvas width="1200" height="680" role="img" tabindex="-1">{text('Use the filters and data table to read the map values.', '지도 값은 필터와 데이터 표로 확인할 수 있습니다.')}</canvas>
@@ -170,6 +171,7 @@ def update_factsheet_pages(site_root):
         is_korean = folder.startswith('ko/')
         route = folder.removeprefix('ko/')
         asean_only = route in ASEAN_ONLY
+        show_map = route == ASEAN or not asean_only
         metrics, country = scope_for(route)
         sources = sources_for(route)
         if not (metrics or sources):
@@ -194,14 +196,14 @@ def update_factsheet_pages(site_root):
             back = content.find('a', href='../../')
             if back:
                 back['href'] = '../'
-        additions = BeautifulSoup(markup(folder, is_korean, metrics, country, sources, asean_only), 'html.parser')
+        additions = BeautifulSoup(markup(folder, is_korean, metrics, country, sources, asean_only, show_map), 'html.parser')
         for section in reversed(additions.find_all('section')):
             content.insert(0, section)
         dataset = 'asean-factsheet-2026' if asean_only else 'asia-factsheet'
         resources = [('link', 'assets/css/factsheet-data.css', 'href')]
         if metrics:
             resources.append(('script', f'assets/data/{dataset}.js', 'src'))
-            if not asean_only:
+            if show_map:
                 resources.extend([
                     ('script', 'assets/data/asia-basemap.js', 'src'),
                     ('script', 'assets/js/factsheet-map.js', 'src'),

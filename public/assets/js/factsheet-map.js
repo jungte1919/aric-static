@@ -10,7 +10,10 @@
     central: [44, 34, 91, 57],
     west: [23, 11, 62, 46],
   };
-  const TOTALS = new Set(['population', 'gdp', 'migrants', 'merchandise_exports', 'merchandise_imports']);
+  const TOTALS = new Set([
+    'population', 'gdp', 'migrants', 'students', 'trade', 'exports', 'imports',
+    'merchandise_exports', 'merchandise_imports',
+  ]);
   const POINT_AREAS = new Set(['BHR', 'BRN', 'HKG', 'MAC', 'MDV', 'PSE', 'QAT', 'SGP']);
   const COLORS = {
     water: '#eaf4f8', context: '#f6f4ed', unknown: '#c7ced2', border: '#869da7',

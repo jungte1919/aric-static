@@ -17,7 +17,7 @@ import xml.etree.ElementTree as ET
 from bs4 import BeautifulSoup, Comment, NavigableString, Tag
 from PIL import Image, ImageOps
 
-from build_korean import build_korean, home_share_metadata
+from build_korean import HOME_SHARE_IMAGE, build_korean, home_share_metadata
 from inspect_source import BASE, EXPORT, ORIGIN, SITE_NAME, export_docs, sections, title
 from update_asean_publication import COVER, EDITION, update_publication
 
@@ -732,6 +732,7 @@ def theme_shell(page, heading, heading_id, banner_ids, body, footer, side, curre
         f'<meta {attribute}="{key}" content="{esc(content)}">\n'
         for attribute, key, content in home_share_metadata(page.lang)
     ) if index else ''
+    share_image = f'<link rel="image_src" href="{HOME_SHARE_IMAGE}">\n' if index else ''
     noindex = '<meta name="robots" content="noindex">' if page.name in SOURCE_ONLY or page.name in UNKNOWN_ROUTES else ''
     classes = 'home' if index else 'inner'
     if page.information_page:
@@ -759,7 +760,7 @@ def theme_shell(page, heading, heading_id, banner_ids, body, footer, side, curre
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {noindex}
 <title>{esc(print_title)}</title>
-{share_metadata}<link rel="icon" href="{logo}" type="image/jpeg">
+{share_metadata}{share_image}<link rel="icon" href="{logo}" type="image/jpeg">
 <script>try{{var d=sessionStorage.getItem('aric-nav-dir');if(d){{document.documentElement.dataset.navDir=d;}}}}catch(e){{}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -901,7 +902,6 @@ def home_content(page, heading, updates):
 </article>
 <article class="home-update">
 <a href="{seminar_href}">
-<div class="home-update-image home-update-seminar">{page.image(seminar.find('img'))}</div>
 <div class="home-update-copy">
 <p class="home-update-kind">Seminar · Oct 16–Dec 4, 2025</p>
 <h3>{esc(seminar_title)}</h3>

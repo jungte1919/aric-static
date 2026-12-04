@@ -88,7 +88,7 @@
     if (map) {
       const referenceValues = data.records.filter(row => row[1] === indicator.value && row[2] === period.value).map(row => row[3]);
       const countries = selectedCountries();
-      const regionKey = region?.value || (countries.length === 1 ? countries[0][1][2] : '');
+      const regionKey = map.dataset.mapRegion || region?.value || (countries.length === 1 ? countries[0][1][2] : '');
       const rendered = window.renderAricFactsheetMap?.(map, {
         metric: indicator.value, rows, referenceValues, countries: data.countries,
         allowed: new Set(countries.map(([iso]) => iso)), region: regionKey, caption,
