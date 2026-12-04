@@ -17,6 +17,7 @@ import requests
 
 from inspect_source import EXPORT, export_docs, sections
 from build_site import PROJECT, PUBLIC, AUDIT, ASSET_PREFIX, write_csv
+from update_asean_publication import COVER, EDITION, PDF
 
 
 class QuietServer(SimpleHTTPRequestHandler):
@@ -44,6 +45,11 @@ def normalize_text(text):
 
 def verify_content(source_docs, rendered, routes, home_fragments):
     problems = []
+    relocated_home_links = {
+        'h.24dcfc90a3ab18ae_57': ('h.24dcfc90a3ab18ae_54',),
+        'h.3f7030b351b9529c_1': ('h.68973d73b165950c_0', 'h.4feaf6ded8f3a18_0',
+                                'h.3f7030b351b9529c_21', 'h.3f7030b351b9529c_6'),
+    }
     for name, doc in source_docs.items():
         path = '/' + requests.utils.quote(routes[name], safe='/')
         if path not in rendered:
@@ -58,11 +64,25 @@ def verify_content(source_docs, rendered, routes, home_fragments):
             if migrated is None:
                 problems.append(f'{name}: section missing #{anchor}')
                 continue
+            if name == 'Home.html' and anchor in relocated_home_links:
+                for link_id in relocated_home_links[anchor]:
+                    item = rendered[section_path].find(id=link_id)
+                    if item is None or not (item.has_attr('href') or item.find('a', href=True)):
+                        problems.append(f'{name}: relocated home link missing #{link_id}')
+                continue
             if 'LB7kq' in section.get('class', []):
+                continue
+            if name == 'ASEAN  Korea in Figures.html' and anchor in {
+                'h.1992edd9cd943cb6_23', 'h.1992edd9cd943cb6_28',
+                'h.362d0252f1eaf633_9', 'h.362d0252f1eaf633_3',
+            }:
                 continue
             images = [unquote(node.get('src', '')) for node in section.select('img.CENy8b')]
             copied = [unquote(urlsplit(urljoin(section_path, node['src'])).path).removeprefix('/' + ASSET_PREFIX)
                       for node in migrated.select('img[src]')]
+            if name == 'Research  Projects.html' and anchor == 'h.2d14e733cc925667_113':
+                copied = ['Research  Projects/bfe7b2e31aaca2ffe09ffd745a4a0e8d.jpg' if item == '/' + COVER else item
+                          for item in copied]
             if images != copied:
                 problems.append(f'{name}: asset placement or ordering differs #{anchor}')
             for chrome in section.select('.JmGwdf, .uArJ5e, .I1YLrd, .CWKJXd'):
@@ -82,6 +102,14 @@ def verify_content(source_docs, rendered, routes, home_fragments):
                     problems.append(f'{name}: source text missing or out of order #{anchor} {snippet[:50]}')
                 else:
                     position = match + len(snippet)
+        if name == 'ASEAN  Korea in Figures.html':
+            edition = rendered[path]
+            cover = edition.select_one('.source-content img')
+            download = edition.select_one('a[download]')
+            if (EDITION not in edition.h1.get_text() or not cover or not download
+                    or urljoin(path, cover['src']) != '/' + COVER
+                    or urljoin(path, download['href']) != '/' + PDF):
+                problems.append(f'{name}: 2026 publication cover or PDF missing')
     return problems
 
 

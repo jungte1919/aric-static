@@ -17,7 +17,9 @@ import xml.etree.ElementTree as ET
 from bs4 import BeautifulSoup, Comment, NavigableString, Tag
 from PIL import Image, ImageOps
 
+from build_korean import build_korean
 from inspect_source import BASE, EXPORT, ORIGIN, SITE_NAME, export_docs, sections, title
+from update_asean_publication import COVER, EDITION, update_publication
 
 PROJECT = Path(__file__).resolve().parents[1]
 PUBLIC = PROJECT / 'public'
@@ -720,7 +722,7 @@ def theme_shell(page, heading, heading_id, banner_ids, body, footer, side, curre
                          ko if page.ko else label, current_key == name, nav_index=idx) + '</li>'
         for idx, (label, name, ko) in enumerate(NAV)
     )
-    brand = '서울대학교 아시아지역정보센터' if page.ko else 'SNU ARIC'
+    brand = '서울대학교 아시아연구소 아시아지역정보센터' if page.ko else 'SNU ARIC'
     nav_name = '주 메뉴' if page.ko else 'Main navigation'
     lang_link = f'<a class="language-link" href="{KOREAN}" lang="ko" hreflang="ko">한국어</a>'
     logo = local(ASSET_PREFIX + LOGO)
@@ -838,6 +840,86 @@ def sidebar(page, docs, category):
     return f'<aside id="sidebar"><nav aria-label="{esc(label)}"><h2>{esc(label)}</h2>{breadcrumb}<ul>{"".join(entries)}</ul></nav></aside>'
 
 
+def home_content(page, heading, updates):
+    lead, asean, seminar = updates
+    lead_href, asean_href, seminar_href = (
+        anchor_url('', HOME_UPDATES, fragment=update['id']) for update in updates
+    )
+    about_href = relative('', page.routes['Who we are.html'])
+    data_href = relative('', page.routes['Data Service.html'])
+    asean_factsheet_href = relative('', page.routes['ASEAN  Korea in Figures.html'])
+    socio_economic_href = relative('', page.routes['Socio-economic Data.html'])
+    seminar_title = get_text(seminar.find('li')).removeprefix('Title: ')
+    return f'''<section class="home-hero" aria-labelledby="home-title">
+<div class="home-hero-copy">
+<div class="home-affiliation">
+<img src="{relative('', ASSET_PREFIX + LOGO)}" width="245" height="249" alt="">
+<span>Seoul National University Asia Center</span>
+</div>
+<h1 id="home-title">{esc(heading)}</h1>
+<p class="home-korean-name" lang="ko">서울대학교 아시아연구소 아시아지역정보센터</p>
+<p class="home-mission">We collect and analyze data on Asian countries and regions and make it available for comparative research.</p>
+<div class="home-actions">
+<a class="button primary-action" id="h.68973d73b165950c_0" href="{about_href}">About ARIC</a>
+<a class="button" href="{data_href}">Explore data</a>
+</div>
+</div>
+</section>
+<section class="home-section" aria-labelledby="home-updates">
+<div class="home-section-heading">
+<h2 id="home-updates">Featured updates</h2>
+<a href="{relative('', HOME_UPDATES)}">All updates</a>
+</div>
+<div class="home-card-grid">
+<article class="home-update">
+<a href="{asean_factsheet_href}">
+<div class="home-update-image home-update-publication"><img src="{relative('', COVER)}" alt="" width="1066" height="1635" loading="lazy" decoding="async"></div>
+<div class="home-update-copy"><p class="home-update-kind">Publication</p><h3>{esc(EDITION)}</h3></div>
+</a>
+</article>
+<article class="home-update">
+<a href="https://gdi.snu.ac.kr/CR/">
+<div class="home-update-image home-update-country"><img src="assets/home/world-land.webp" alt="" width="1050" height="390" loading="lazy" decoding="async"></div>
+<div class="home-update-copy"><p class="home-update-kind">Research</p><h3>GDI Country Studies</h3></div>
+</a>
+</article>
+<article class="home-update">
+<a href="{lead_href}">
+<div class="home-update-image">{page.image(lead.find('img'))}</div>
+<div class="home-update-copy"><p class="home-update-kind">Data analysis</p><h3>Understanding the Iran–Israel conflict through data</h3></div>
+</a>
+</article>
+<article class="home-update">
+<a href="{asean_href}">
+<div class="home-update-image home-update-dashboard">{page.image(asean.find('img'))}</div>
+<div class="home-update-copy"><p class="home-update-kind">Dashboard</p><h3>ASEAN Visualization Dashboard</h3></div>
+</a>
+</article>
+<article class="home-update">
+<a href="{seminar_href}">
+<div class="home-update-image home-update-seminar">{page.image(seminar.find('img'))}</div>
+<div class="home-update-copy">
+<p class="home-update-kind">Seminar · Oct 16–Dec 4, 2025</p>
+<h3>{esc(seminar_title)}</h3>
+</div>
+</a>
+</article>
+</div>
+</section>
+<section class="home-section" aria-labelledby="home-resources">
+<div class="home-section-heading">
+<h2 id="home-resources">Data &amp; resources</h2>
+<a href="{relative('', HOME_OVERVIEW)}">Data, research &amp; partners</a>
+</div>
+<ul id="h.3f7030b351b9529c_1" class="home-card-grid home-resources">
+<li id="h.3f7030b351b9529c_21"><a href="{asean_factsheet_href}">ASEAN Factsheet</a></li>
+<li id="h.3f7030b351b9529c_6"><a href="{socio_economic_href}">Socio-economic Data</a></li>
+<li id="h.4feaf6ded8f3a18_0"><a href="http://megaasiaportal.snuac.ac.kr/" target="_blank" rel="noopener">Mega Asia Portal</a></li>
+</ul>
+<p id="h.24dcfc90a3ab18ae_57" class="home-language"><a id="h.24dcfc90a3ab18ae_54" href="{KOREAN}" lang="ko" hreflang="ko">한국어 사이트</a></p>
+</section>'''
+
+
 def write_home(docs, routes, legacy):
     doc = docs['Home.html']
     source = [sec for sec in sections(doc) if not sec.find_parent('footer')]
@@ -847,50 +929,9 @@ def write_home(docs, routes, legacy):
             HOME_FRAGMENTS.update({element['id']: route for element in [sec, *sec.select('[id^="h."]')]})
 
     page = Page('Home.html', doc, '', routes, legacy)
-    heading, _, _, links, footer = page.content(selected={1, 2})
-    lead, asean, seminar = source[3:6]
-    lead_title = get_text(lead.find('h1'))
-    lead_href = anchor_url('', HOME_UPDATES, fragment=lead['id'])
-    asean_href = anchor_url('', HOME_UPDATES, fragment=asean['id'])
-    seminar_href = anchor_url('', HOME_UPDATES, fragment=seminar['id'])
-    archive_href = relative('', HOME_UPDATES)
-    lead_description = get_text(lead.find('li')).removeprefix('Analytical Platform: ')
-    sidebar_html = f'''<aside id="sidebar">
-<section id="intro" data-kicker="Seoul National University Asia Center">
-<a class="logo" href="{relative('', '')}"><img src="{esc(relative('', ASSET_PREFIX + LOGO))}" width="64" height="64" alt="Seoul National University Asia Center"></a>
-<h1>{esc(heading)}</h1>
-<p lang="ko">서울대학교 아시아지역정보센터</p>
-</section>
-<section class="home-navigation" aria-label="Explore ARIC">
-{links}
-<p><a href="{relative('', HOME_OVERVIEW)}">Data, research &amp; partners <span aria-hidden="true">→</span></a></p>
-</section>
-<section aria-label="From the archive">
-<div class="mini-posts">
-<article class="mini-post home-mini">
-<header><h2><a href="{asean_href}">{esc(get_text(asean.find('h1')))}</a></h2></header>
-<a href="{asean_href}" class="image" tabindex="-1" aria-hidden="true">{page.image(asean.find('img'))}</a>
-</article>
-</div>
-<ul class="posts home-small-posts"><li><article>
-<h3><a href="{seminar_href}">Asia Regional Study: Deepening with Data</a></h3>
-<time class="published" datetime="2025-10-16">October 16 – December 4, 2025</time>
-</article></li></ul>
-</section>
-</aside>'''
-    home_posts = f'''<article class="post lead-post">
-<header>
-<div class="title"><h2><a href="{lead_href}">{esc(lead_title)}</a></h2>
-<p>{esc(lead_description)}</p></div>
-<div class="meta"><a href="{archive_href}">What's New</a></div>
-</header>
-<a class="image featured" href="{lead_href}" tabindex="-1" aria-hidden="true">{page.image(lead.find('img'))}</a>
-<footer><ul class="actions">
-<li><a class="button primary-action" href="{lead_href}">View update</a></li>
-<li><a class="button" href="{archive_href}">All updates <span aria-hidden="true">→</span></a></li>
-</ul></footer>
-</article>'''
-    html = theme_shell(page, heading, '', '', '', footer, sidebar_html, 'Home.html', posts=home_posts)
+    heading, _, _, _, footer = page.content(selected={1, 2})
+    home_posts = home_content(page, heading, source[3:6])
+    html = theme_shell(page, heading, '', '', '', footer, '', 'Home.html', posts=home_posts)
     write_public('index.html', html)
     archive_ids = set()
     for route, (label, positions) in HOME_SUBPAGES.items():
@@ -973,8 +1014,6 @@ def main():
         heading, heading_id, banner_ids, body, footer = page.content()
         html = theme_shell(page, heading, heading_id, banner_ids, body, footer, sidebar(page, docs, category), category)
         write_public(route + 'index.html', html)
-    for name in ('Home.html', 'Home_backup.html'):
-        ISSUES.append([name, '/' + routes[name], 1, '한국어판 사이트', '한국어판 전체 내보내기 없음. 원래 Google Sites 링크 유지', KOREAN])
     write_public('home/index.html', '''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <script>if (location.hash) location.replace('../' + location.search + location.hash);</script>
@@ -989,6 +1028,8 @@ def main():
 <meta http-equiv="refresh" content="0; url={esc(href)}"><title>{esc(title(docs[name]))} | SNU ARIC</title>
 <link rel="canonical" href="{esc(href)}"></head><body><p><a href="{esc(href)}">{esc(title(docs[name]))}</a></p></body></html>
 ''')
+    update_publication(PUBLIC)
+    build_korean(PUBLIC)
     write_reports(docs, routes, data)
     print(f'{len(docs)} export pages, {len(ASSETS)} exported assets, {len(INVENTORY)} external references, {len(ISSUES)} recorded issues')
 

@@ -193,12 +193,15 @@ def check_redesign(cdp, origin):
         document.fonts.load('700 16px Inter'), document.fonts.load('italic 500 16px Inter')
     ]).then(matches => matches.map(faces => faces.some(face => face.family === 'Inter' && face.status === 'loaded')))''')
     height = cdp.js('document.documentElement.scrollHeight')
-    hero_size = cdp.js('''(() => {const image = document.querySelector('.lead-post img');
-        return image.getBoundingClientRect().width / image.getBoundingClientRect().height;})()''')
+    home_sections = cdp.js('''[...document.querySelectorAll('#main > section')].map(
+        section => section.getAttribute('aria-labelledby'))''')
     checks = [
         ('Local Inter regular and italic loaded', typefaces == [True, True]),
-        ('Mobile homepage uses one featured post and stays below 1600px', height < 1600 and cdp.js('document.querySelectorAll("main .post").length') == 1),
-        ('Home hero image retains a landscape ratio on mobile', 1.8 < hero_size < 2.0),
+        ('Mobile homepage introduces the center before updates and resources',
+         home_sections == ['home-title', 'home-updates', 'home-resources']),
+        ('Mobile homepage shows all five featured updates and the heading is visible on entry',
+         cdp.js('document.querySelectorAll(".home-update").length === 5 && '
+                'document.getElementById("home-updates").getBoundingClientRect().bottom < innerHeight')),
     ]
     anchor = 'h.36f3fdaa78246205_0'
     cdp.call('Page.navigate', {'url': origin + '/?check=1#' + anchor})
