@@ -30,6 +30,10 @@ LOGO = 'b5a71e71fffd56d2c73f2bdadb12ec7f.jpg'
 CENTER_LOGO = '003df8e7709cc9f530f8c61221913ff7.jpg'
 HOME_UPDATES = 'notice/whats-new/'
 HOME_OVERVIEW = 'home/overview/'
+VALUES_SEMINAR_ID = 'asian-cities-values-seminar-2026'
+VALUES_SEMINAR_TITLE = 'Mapping Values in Asia through the Social Value Survey in Asian Cities'
+VALUES_SEMINAR_POSTER = 'https://snuac.snu.ac.kr/2015_snuac/wp-content/uploads/2026/09/260904_poster.png'
+VALUES_SEMINAR_EVENT = 'https://snuac.snu.ac.kr/?u_event=' + quote('아시아대도시가치조사를-통해-본-아시아의-가치지')
 HOME_SUBPAGES = {
     HOME_UPDATES: ("What's New", range(3, 16)),
     HOME_OVERVIEW: ('Data, research & partners', range(16, 19)),
@@ -901,7 +905,14 @@ def home_content(page, heading, updates):
 </a>
 </article>
 <article class="home-update">
+<a href="{anchor_url('', HOME_UPDATES, fragment=VALUES_SEMINAR_ID)}">
+<div class="home-update-image home-update-values-seminar"><img src="{VALUES_SEMINAR_POSTER}" alt="" width="842" height="1191" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+<div class="home-update-copy"><p class="home-update-kind">Seminar · Sep 4, 2026</p><h3>{esc(VALUES_SEMINAR_TITLE)}</h3></div>
+</a>
+</article>
+<article class="home-update">
 <a href="{seminar_href}">
+<div class="home-update-image home-update-seminar">{page.image(seminar.find('img'))}</div>
 <div class="home-update-copy">
 <p class="home-update-kind">Seminar · Oct 16–Dec 4, 2025</p>
 <h3>{esc(seminar_title)}</h3>
@@ -921,6 +932,33 @@ def home_content(page, heading, updates):
 <li id="h.4feaf6ded8f3a18_0"><a href="http://megaasiaportal.snuac.ac.kr/" target="_blank" rel="noopener">Mega Asia Portal</a></li>
 </ul>
 <p id="h.24dcfc90a3ab18ae_57" class="home-language"><a id="h.24dcfc90a3ab18ae_54" href="{KOREAN}" lang="ko" hreflang="ko">한국어 사이트</a></p>
+</section>'''
+
+
+def values_seminar_notice():
+    return f'''<section class="source-section feature-block source-spaced" id="{VALUES_SEMINAR_ID}">
+<div class="source-grid media-first">
+<div class="source-column">
+<a class="figure-link" href="{VALUES_SEMINAR_POSTER}">
+<img src="{VALUES_SEMINAR_POSTER}" alt="Seminar poster and full program" width="842" height="1191" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</a>
+</div>
+<div class="source-column">
+<h2>{esc(VALUES_SEMINAR_TITLE)}</h2>
+<ul>
+<li><time datetime="2026-09-04T16:00:00+09:00">Friday, September 4, 2026</time> · 16:00–18:00 (KST)</li>
+<li>Room 304, Seoul National University Asia Center</li>
+</ul>
+<p>Co-hosted by the Asia Regional Information Center and the Center for Regional Humanities at Seoul National University Asia Center.</p>
+<h3>Seminar program</h3>
+<ol>
+<li>Regional case studies</li>
+<li>Thematic studies</li>
+<li>General discussion chaired by Dong-Kyun Im (Seoul National University)</li>
+</ol>
+<p><a href="{VALUES_SEMINAR_EVENT}">Official event details and review</a></p>
+</div>
+</div>
 </section>'''
 
 
@@ -944,6 +982,9 @@ def write_home(docs, routes, legacy):
         category = 'Annoncement.html' if route == HOME_UPDATES else 'Who we are.html'
         if route == HOME_UPDATES:
             entries = BeautifulSoup(body, 'html.parser')
+            entries.find(id=source[5]['id']).insert_before(
+                BeautifulSoup(values_seminar_notice(), 'html.parser').section
+            )
             archive_links = entries.find('div', class_='source-section')
             archive_links['class'].append('archive-links')
             announcement = archive_links.find('a')

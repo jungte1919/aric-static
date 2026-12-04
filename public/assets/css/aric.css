@@ -627,6 +627,18 @@ html[lang="ko"] .home-mission {
   object-position: center 25%;
 }
 
+.home-update-values-seminar {
+  background: #eceeed;
+}
+
+.home-update-values-seminar img {
+  object-position: center 16%;
+}
+
+.home-update-seminar img {
+  object-position: center 70%;
+}
+
 .home-update-copy {
   padding: 0.95rem 1.1rem 1.1rem;
 }
