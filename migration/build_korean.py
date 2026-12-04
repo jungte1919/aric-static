@@ -13,6 +13,37 @@ from update_asean_publication import YEARBOOK_ROUTE
 ROOT = Path(__file__).resolve().parents[1] / 'public'
 GLOSSARY = Path(__file__).with_name('ko.tsv')
 LEGACY_KOREAN = 'https://sites.google.com/view/snuarickor/home'
+ARIC_URL = 'https://aric-static.vercel.app/'
+
+
+def home_share_metadata(lang):
+    if lang == 'ko':
+        title = '서울대학교 아시아연구소 아시아지역정보센터'
+        description = '아시아 각국과 지역의 데이터, 국가 팩트시트, 비교 연구 자료를 제공합니다.'
+        image_alt = '서울대학교 아시아연구소 아시아지역정보센터의 영문·국문 이름과 아시아 지도'
+        url = ARIC_URL + 'ko/'
+        locale = 'ko_KR'
+    else:
+        title = 'Asia Regional Information Center'
+        description = 'Explore Asian country data, factsheets, and comparative research from the Seoul National University Asia Center.'
+        image_alt = 'Asia Regional Information Center in English and Korean, alongside a map of Asia'
+        url = ARIC_URL
+        locale = 'en_US'
+
+    return [
+        ('name', 'description', description),
+        ('property', 'og:type', 'website'),
+        ('property', 'og:title', title),
+        ('property', 'og:description', description),
+        ('property', 'og:url', url),
+        ('property', 'og:locale', locale),
+        ('property', 'og:image', ARIC_URL + 'assets/home/aric-share-card-v1.png'),
+        ('property', 'og:image:type', 'image/png'),
+        ('property', 'og:image:width', '1200'),
+        ('property', 'og:image:height', '630'),
+        ('property', 'og:image:alt', image_alt),
+        ('name', 'twitter:card', 'summary_large_image'),
+    ]
 
 
 def normalized(text):
@@ -174,6 +205,12 @@ def build_korean(site_root=ROOT):
             name['class'] = ['home-english-name']
             name['lang'] = 'en'
             name.string = 'Asia Regional Information Center'
+            for attribute, key, content in home_share_metadata('ko'):
+                tag = korean.head.find('meta', attrs={attribute: key})
+                if tag is None:
+                    tag = korean.new_tag('meta', attrs={attribute: key})
+                    korean.head.append(tag)
+                tag['content'] = content
         to_english = relative_route(PurePosixPath('ko') / folder, folder)
         to_korean = relative_route(folder, PurePosixPath('ko') / folder)
         language_picker(korean, to_english, 'en', 'English')

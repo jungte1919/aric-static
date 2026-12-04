@@ -17,7 +17,7 @@ import xml.etree.ElementTree as ET
 from bs4 import BeautifulSoup, Comment, NavigableString, Tag
 from PIL import Image, ImageOps
 
-from build_korean import build_korean
+from build_korean import build_korean, home_share_metadata
 from inspect_source import BASE, EXPORT, ORIGIN, SITE_NAME, export_docs, sections, title
 from update_asean_publication import COVER, EDITION, update_publication
 
@@ -728,6 +728,10 @@ def theme_shell(page, heading, heading_id, banner_ids, body, footer, side, curre
     logo = local(ASSET_PREFIX + LOGO)
     index = posts is not None
     print_title = heading if index else heading + ' | SNU ARIC'
+    share_metadata = ''.join(
+        f'<meta {attribute}="{key}" content="{esc(content)}">\n'
+        for attribute, key, content in home_share_metadata(page.lang)
+    ) if index else ''
     noindex = '<meta name="robots" content="noindex">' if page.name in SOURCE_ONLY or page.name in UNKNOWN_ROUTES else ''
     classes = 'home' if index else 'inner'
     if page.information_page:
@@ -755,7 +759,7 @@ def theme_shell(page, heading, heading_id, banner_ids, body, footer, side, curre
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {noindex}
 <title>{esc(print_title)}</title>
-<link rel="icon" href="{logo}" type="image/jpeg">
+{share_metadata}<link rel="icon" href="{logo}" type="image/jpeg">
 <script>try{{var d=sessionStorage.getItem('aric-nav-dir');if(d){{document.documentElement.dataset.navDir=d;}}}}catch(e){{}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
