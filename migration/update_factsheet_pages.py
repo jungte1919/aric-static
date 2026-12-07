@@ -6,6 +6,8 @@ import posixpath
 
 from bs4 import BeautifulSoup
 
+from update_asean_publication import YEARBOOK_LABEL, YEARBOOK_ROUTE
+
 FACTS = 'research-projects/factsheet'
 PROJECTS = 'research-projects'
 ASEAN = f'{PROJECTS}/asean-korea-in-figures'
@@ -78,7 +80,7 @@ def sources_for(route):
     return ()
 
 
-def markup(folder, is_korean, metrics, country, sources, asean_only, show_map):
+def markup(folder, is_korean, metrics, country, sources, asean_only, show_map, link_yearbook):
     def local(path):
         relative = quote(posixpath.relpath(path, folder), safe='/')
         return relative + ('/' if path.endswith('/') else '')
@@ -101,6 +103,8 @@ def markup(folder, is_korean, metrics, country, sources, asean_only, show_map):
             f'<a href="{local(ASEAN + "/")}">{text("2026 ASEAN &amp; Korea in Figures", "2026 한-아세안 통계집")}</a>'
             if asean_only else f'<a href="https://unstats.un.org/unsd/methodology/m49/">{text("UN M49 regional grouping", "유엔 M49 지역 분류")}</a>'
         )
+        if link_yearbook:
+            source = f'<a href="{local(YEARBOOK_ROUTE + "/")}">{text(YEARBOOK_LABEL, "2026 한-아세안 통계집 웹사이트")}</a>'
         region = (
             f'<label>{text("Region", "지역")}<select data-region>'
             f'<option value="">{text("All Asia", "아시아 전체")}</option></select></label>'
@@ -165,6 +169,7 @@ def update_factsheet_pages(site_root):
     for name in ('asia-factsheet.js', 'asean-factsheet-2026.js', 'asia-basemap.js'):
         if not (site_root / 'assets/data' / name).is_file():
             return 0
+    has_yearbook = (site_root / YEARBOOK_ROUTE / 'index.html').is_file()
     pages = 0
     for file in sorted(site_root.rglob('index.html')):
         folder = file.parent.relative_to(site_root).as_posix()
@@ -196,7 +201,9 @@ def update_factsheet_pages(site_root):
             back = content.find('a', href='../../')
             if back:
                 back['href'] = '../'
-        additions = BeautifulSoup(markup(folder, is_korean, metrics, country, sources, asean_only, show_map), 'html.parser')
+        html = markup(folder, is_korean, metrics, country, sources, asean_only, show_map,
+                      link_yearbook=has_yearbook and route == ASEAN)
+        additions = BeautifulSoup(html, 'html.parser')
         for section in reversed(additions.find_all('section')):
             content.insert(0, section)
         dataset = 'asean-factsheet-2026' if asean_only else 'asia-factsheet'
