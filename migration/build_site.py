@@ -420,9 +420,12 @@ class Page:
         permissions = 'allow-scripts allow-forms allow-popups allow-downloads'
         if not local:
             permissions += ' allow-same-origin allow-popups-to-escape-sandbox allow-presentation'
+        frame = f'<iframe src="{esc(src)}" title="{esc(label)}" loading="lazy" height="{size}" sandbox="{permissions}" allow="fullscreen" allowfullscreen></iframe>'
+        if urlsplit(src).hostname in {'datastudio.google.com', 'lookerstudio.google.com'}:
+            frame = f'<template data-embed-report>{frame}</template>'
         return f'''<figure class="embed">
 <figcaption><span>{esc(label)}</span>{top_link}</figcaption>
-<iframe src="{esc(src)}" title="{esc(label)}" loading="lazy" height="{size}" sandbox="{permissions}" allow="fullscreen" allowfullscreen></iframe>
+{frame}
 </figure>'''
 
     def embedded_code(self, node, context):

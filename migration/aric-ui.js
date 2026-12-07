@@ -40,6 +40,21 @@
     });
   }
 
+  // Embedded reports can move focus as they initialize, including while still off-screen.
+  for (const template of document.querySelectorAll('template[data-embed-report]')) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'button embed-load';
+    button.textContent = root.lang === 'ko' ? '보고서 불러오기' : 'Load report';
+    template.before(button);
+    button.addEventListener('click', () => {
+      const iframe = template.content.querySelector('iframe');
+      template.replaceWith(iframe);
+      button.remove();
+      iframe.focus({ preventScroll: true });
+    }, { once: true });
+  }
+
   if (mobileMenu) {
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && mobileMenu.open) {
