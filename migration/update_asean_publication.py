@@ -61,14 +61,7 @@ def update_publication(site_root=ROOT):
     download.p.string = f'{EDITION} (PDF)'
     retired = publication.find(id='h.362d0252f1eaf633_7')
     retired.clear()
-    if (site_root / YEARBOOK_ROUTE / 'index.html').is_file():
-        retired.attrs.pop('hidden', None)
-        href = posixpath.relpath(YEARBOOK_ROUTE, folder) + '/'
-        link = publication.new_tag('a', href=href, attrs={'class': 'button source-button'})
-        link.string = YEARBOOK_LABEL
-        retired.append(link)
-    else:
-        retired['hidden'] = ''
+    retired['hidden'] = ''
     publication_path.write_text(str(publication), encoding='utf-8')
 
     if (site_root / YEARBOOK_ROUTE / 'index.html').is_file():
